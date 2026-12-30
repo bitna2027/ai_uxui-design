@@ -1,33 +1,23 @@
 <!doctype html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="베비첵 S01 필요한 제품 알림의 정적 HTML/CSS 시안 3종">
-  <title>베비첵 · S01 디자인 시안</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>베비첵 · 전체 화면 UI 디자인</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <!-- 비교용 제목과 시안 라벨은 화면 프레임 밖에만 배치한다.
-       화면 내부 정보, 문구, 순서는 원본 S01과 동일하다.
-       각 시안은 같은 컴포넌트 마크업과 공통 CSS를 재사용한다.
-       CTA의 기존 목적 화면은 data-next-screen 속성으로만 기록한다.
-       이 파일은 S01 전용 정적 디자인이며 화면 이동/알림 기능을 구현하지 않는다. -->
-  <main class="review">
-    <header class="review-header">
-      <div class="review-heading">
-        <p class="review-kicker">베비첵 · Warm &amp; Smart Care</p>
-        <h1>S01 · 필요한 제품 알림</h1>
-      </div>
-      <p class="review-state">기본 · 신규 알림 수신</p>
-    </header>
-    <section class="variants" aria-label="S01 디자인 시안 3종">
-      <figure class="variant variant-neutral" id="S01-a">
-        <figcaption class="variant-caption">
-          <div class="variant-label"><span class="variant-letter">A</span><h2>Warm Neutral</h2></div>
-          <p>따뜻하고 정제된 뉴트럴</p>
-        </figcaption>
-        <div class="screen" aria-label="375 × 812px 기준 잠금화면 알림">
+<main class="flow-review">
+<header class="flow-header"><div><p class="review-brand">베비첵</p><h1>전체 화면 UI 디자인</h1></div><p>S01–S08 · 24개 화면 및 상태 · 375 × 812px</p></header>
+<div class="flow-view-control" role="group" aria-label="화면 보기 설정">
+  <label for="flow-screen-select">화면 선택</label>
+  <select id="flow-screen-select" aria-controls="flow-grid">
+    <option value="all">전체 화면 보기 (24개)</option>
+  </select>
+</div>
+<section class="flow-grid" id="flow-grid" aria-label="사용자 흐름 순서의 전체 모바일 화면">
+<figure class="frame lock-frame s01-preserved" id="S01"><figcaption class="frame-name" tabindex="-1">S01 · 필요한 제품 알림<span class="state-name">기본 · 신규 알림 수신</span><span class="state-note">알림 미수신·미확인 후 처리 정책은 미결정</span></figcaption>
+<div class="screen" aria-label="375 × 812px 기준 잠금화면 알림">
           <div class="system-row" aria-hidden="true">
             <span class="signal"><i></i><i></i><i></i><i></i></span>
             <span class="battery"></span>
@@ -45,104 +35,542 @@
             <div class="notice-content">
               <!-- 실제 제품 사진 미확보: 임의의 상품 사진 대신 범주를 나타내는
                    중립 배경의 젖병 픽토그램을 원래 이미지 영역 안에 표현한다. -->
-              <div class="product-image" role="img" aria-label="젖병 이미지 영역">
-                <span class="bottle-icon" aria-hidden="true">
-                  <span class="bottle-nipple"></span><span class="bottle-ring"></span><span class="bottle-body"></span>
-                </span>
-              </div>
+              <div class="product-image child-profile" role="img" aria-label="이현이 프로필 이미지 (예시)"></div>
               <div class="notice-copy">
                 <h3>이현이에게 젖병이 필요해요!</h3>
                 <p>아이의 성장 단계에 맞춰 젖병을 준비할 시기예요.</p>
               </div>
             </div>
             <div class="cta-wrap">
-              <button class="cta" type="button" data-next-screen="S02">필요한 제품 확인하기</button>
+              <button type="button" class="cta" data-next-screen="S02" aria-controls="S02">필요한 제품 확인하기</button>
             </div>
           </article>
           <div class="bottom-bar" aria-hidden="true"></div>
-        </div>
-      </figure>
-      <figure class="variant variant-soft" id="S01-b">
-        <figcaption class="variant-caption">
-          <div class="variant-label"><span class="variant-letter">B</span><h2>Soft Green</h2></div>
-          <p>차분하고 친근한 그린</p>
-        </figcaption>
-        <div class="screen" aria-label="375 × 812px 기준 잠금화면 알림">
-          <div class="system-row" aria-hidden="true">
-            <span class="signal"><i></i><i></i><i></i><i></i></span>
-            <span class="battery"></span>
-          </div>
-          <div class="clock">
-            <time>9:41</time>
-            <p class="date">5월 30일</p>
-          </div>
-          <article class="notification" aria-label="베비첵 제품 준비 알림">
-            <header class="notice-head">
-              <span class="app-icon" aria-hidden="true"><span class="brand-mark"></span></span>
-              <span class="app-name">베비첵</span>
-              <span class="recency">지금</span>
-            </header>
-            <div class="notice-content">
-              <!-- 실제 제품 사진 미확보: 임의의 상품 사진 대신 범주를 나타내는
-                   중립 배경의 젖병 픽토그램을 원래 이미지 영역 안에 표현한다. -->
-              <div class="product-image" role="img" aria-label="젖병 이미지 영역">
-                <span class="bottle-icon" aria-hidden="true">
-                  <span class="bottle-nipple"></span><span class="bottle-ring"></span><span class="bottle-body"></span>
-                </span>
-              </div>
-              <div class="notice-copy">
-                <h3>이현이에게 젖병이 필요해요!</h3>
-                <p>아이의 성장 단계에 맞춰 젖병을 준비할 시기예요.</p>
-              </div>
-            </div>
-            <div class="cta-wrap">
-              <button class="cta" type="button" data-next-screen="S02">필요한 제품 확인하기</button>
-            </div>
-          </article>
-          <div class="bottom-bar" aria-hidden="true"></div>
-        </div>
-      </figure>
-      <figure class="variant variant-deep" id="S01-c">
-        <figcaption class="variant-caption">
-          <div class="variant-label"><span class="variant-letter">C</span><h2>Deep Green</h2></div>
-          <p>브랜드 중심의 딥그린</p>
-        </figcaption>
-        <div class="screen" aria-label="375 × 812px 기준 잠금화면 알림">
-          <div class="system-row" aria-hidden="true">
-            <span class="signal"><i></i><i></i><i></i><i></i></span>
-            <span class="battery"></span>
-          </div>
-          <div class="clock">
-            <time>9:41</time>
-            <p class="date">5월 30일</p>
-          </div>
-          <article class="notification" aria-label="베비첵 제품 준비 알림">
-            <header class="notice-head">
-              <span class="app-icon" aria-hidden="true"><span class="brand-mark"></span></span>
-              <span class="app-name">베비첵</span>
-              <span class="recency">지금</span>
-            </header>
-            <div class="notice-content">
-              <!-- 실제 제품 사진 미확보: 임의의 상품 사진 대신 범주를 나타내는
-                   중립 배경의 젖병 픽토그램을 원래 이미지 영역 안에 표현한다. -->
-              <div class="product-image" role="img" aria-label="젖병 이미지 영역">
-                <span class="bottle-icon" aria-hidden="true">
-                  <span class="bottle-nipple"></span><span class="bottle-ring"></span><span class="bottle-body"></span>
-                </span>
-              </div>
-              <div class="notice-copy">
-                <h3>이현이에게 젖병이 필요해요!</h3>
-                <p>아이의 성장 단계에 맞춰 젖병을 준비할 시기예요.</p>
-              </div>
-            </div>
-            <div class="cta-wrap">
-              <button class="cta" type="button" data-next-screen="S02">필요한 제품 확인하기</button>
-            </div>
-          </article>
-          <div class="bottom-bar" aria-hidden="true"></div>
-        </div>
-      </figure>
-    </section>
-  </main>
-</body>
-</html>
+        </div></figure>
+<figure class="frame s02 concept-a" id="S02"><figcaption class="frame-name" tabindex="-1">S02 · 필요한 제품 탐색<span class="state-name">기본 · 필요 제품 탐색 (젖병 선택)</span></figcaption>
+<div class="screen app-screen" aria-label="A · Natural Editorial · 기본 · 젖병 선택"><div class="system-row"><span class="status-time">9:41</span><span class="status-icons" aria-hidden="true"><span class="signal"><i></i><i></i><i></i><i></i></span><span class="battery"></span></span></div><header class="appbar"><strong>베비첵</strong></header><div class="appbody"><div class="browse">
+<div class="intro"><h2>이현이에게<br>필요한 제품을<br>준비해요!</h2><span class="intro-art" aria-hidden="true"></span><p>지금 성장 단계에 맞는 제품을 확인해 보세요.</p></div>
+<div class="searchfield" aria-label="제품 및 브랜드 검색"><span class="search-icon" aria-hidden="true"></span><span>제품, 브랜드를 검색해 보세요</span></div>
+<div class="categories" role="group" aria-label="제품 카테고리"><button type="button" class="category is-selected" data-state-category="bottle" aria-pressed="true" aria-current="true"><span class="category-icon-shell" aria-hidden="true"><svg class="category-glyph" viewBox="0 0 28 28" aria-hidden="true"><path class="glyph-fill" d="M9 10h10v12a3 3 0 0 1-3 3h-4a3 3 0 0 1-3-3z"/><path class="glyph-fill" d="M11 5.5a3 3 0 0 1 6 0V8h-6z"/><rect class="glyph-fill" x="8" y="8" width="12" height="4" rx="2"/><path d="M15 16h3M15 20h3"/></svg></span><span>젖병</span></button><button type="button" class="category" data-state-category="meal" aria-pressed="false"><span class="category-icon-shell" aria-hidden="true"><svg class="category-glyph" viewBox="0 0 28 28" aria-hidden="true"><path class="glyph-fill" d="M3.5 14.5c0 6.4 4.2 9.5 10.5 9.5s10.5-3.1 10.5-9.5z"/><path d="M3.5 14.5c1.8-1.7 5.8-2.5 10.5-2.5s8.7.8 10.5 2.5M14 14l6-8"/><path class="glyph-fill" d="M20 6c-1.2-.9-.8-3.1.7-4.3 1.2-.9 2.8-.4 3.3.7.6 1.5-.5 3.3-1.6 4.2z"/></svg></span><span>이유식</span></button><button type="button" class="category" data-state-category="diaper" aria-pressed="false"><span class="category-icon-shell" aria-hidden="true"><svg class="category-glyph" viewBox="0 0 28 28" aria-hidden="true"><path class="glyph-fill" d="M3 6.5c3.5-1.7 7.5-2.4 11-2.4s7.5.7 11 2.4l-2.5 9.4c-1 4-4.4 6.9-8.5 6.9s-7.5-2.9-8.5-6.9z"/><path d="M4.2 10h4.5c2 0 2.2 3.5.2 4.5l-3.1 1.6M23.8 10h-4.5c-2 0-2.2 3.5-.2 4.5l3.1 1.6M8.5 6.1v2M19.5 6.1v2"/></svg></span><span>기저귀</span></button><button type="button" class="category" data-state-category="seat" aria-pressed="false"><span class="category-icon-shell" aria-hidden="true"><svg class="category-glyph" viewBox="0 0 28 28" aria-hidden="true"><path class="glyph-fill" d="M8 4c0-1.6 1.3-2.8 3-2.8h6c1.7 0 3 1.2 3 2.8v9.4l2.5 2.5v6.7c0 1.3-1 2.2-2.2 2.2h-2.6l-1.6-3.2h-4.2l-1.6 3.2H7.7c-1.3 0-2.2-.9-2.2-2.2v-6.7L8 13.4z"/><path d="M10 15c1-1 2.2-1.5 4-1.5s3 .5 4 1.5M11 8h6M9 18h10"/></svg></span><span>카시트</span></button></div>
+</div><section class="section recommendation"><h3>이현이에게 잘 맞을 것 같은 제품</h3><div class="product-card product-card--featured"><div class="product-image has-photo" role="img" aria-label="젖병 연출 사진 (예시)"></div><div class="product-copy"><strong>A브랜드 젖병 (240mL)</strong><span class="meta">수유용품</span><span class="price">18,900원</span></div></div></section>
+</div><footer class="action-panel"><div class="action-area"><button type="button" class="button button--primary" data-next-screen="S03" aria-controls="S03">준비하기</button></div><nav class="navbar" aria-label="하단 내비게이션"><span class="nav-item"><span class="nav-icon"><span class="pict pict-home" aria-hidden="true"><i></i><b></b><em></em></span></span><span>홈</span></span><span class="nav-item is-active" aria-current="page"><span class="nav-icon"><span class="pict pict-compass" aria-hidden="true"><i></i><b></b><em></em></span></span><span>탐색</span></span><span class="nav-item"><span class="nav-icon"><span class="pict pict-box" aria-hidden="true"><i></i><b></b><em></em></span></span><span>내 제품</span></span></nav><div class="os-safe-bottom" aria-hidden="true"><div class="bottom-bar"></div></div></footer></div></figure>
+<figure class="frame s02 concept-a" id="S02-category"><figcaption class="frame-name" tabindex="-1">S02 · 필요한 제품 탐색<span class="state-name">상태 · 카테고리 변경</span><span class="state-note">목록은 구조 예시이며 실제 상품 데이터는 미결정</span></figcaption>
+<div class="screen app-screen" aria-label="A · Natural Editorial · 카테고리 변경 · 이유식 선택"><div class="system-row"><span class="status-time">9:41</span><span class="status-icons" aria-hidden="true"><span class="signal"><i></i><i></i><i></i><i></i></span><span class="battery"></span></span></div><header class="appbar"><strong>베비첵</strong></header><div class="appbody"><div class="browse">
+<div class="intro"><h2>이현이에게<br>필요한 제품을<br>준비해요!</h2><span class="intro-art" aria-hidden="true"></span><p>지금 성장 단계에 맞는 제품을 확인해 보세요.</p></div>
+<div class="searchfield" aria-label="제품 및 브랜드 검색"><span class="search-icon" aria-hidden="true"></span><span>제품, 브랜드를 검색해 보세요</span></div>
+<div class="categories" role="group" aria-label="제품 카테고리"><button type="button" class="category" data-state-category="bottle" aria-pressed="false"><span class="category-icon-shell" aria-hidden="true"><svg class="category-glyph" viewBox="0 0 28 28" aria-hidden="true"><path class="glyph-fill" d="M9 10h10v12a3 3 0 0 1-3 3h-4a3 3 0 0 1-3-3z"/><path class="glyph-fill" d="M11 5.5a3 3 0 0 1 6 0V8h-6z"/><rect class="glyph-fill" x="8" y="8" width="12" height="4" rx="2"/><path d="M15 16h3M15 20h3"/></svg></span><span>젖병</span></button><button type="button" class="category is-selected" data-state-category="meal" aria-pressed="true" aria-current="true"><span class="category-icon-shell" aria-hidden="true"><svg class="category-glyph" viewBox="0 0 28 28" aria-hidden="true"><path class="glyph-fill" d="M3.5 14.5c0 6.4 4.2 9.5 10.5 9.5s10.5-3.1 10.5-9.5z"/><path d="M3.5 14.5c1.8-1.7 5.8-2.5 10.5-2.5s8.7.8 10.5 2.5M14 14l6-8"/><path class="glyph-fill" d="M20 6c-1.2-.9-.8-3.1.7-4.3 1.2-.9 2.8-.4 3.3.7.6 1.5-.5 3.3-1.6 4.2z"/></svg></span><span>이유식</span></button><button type="button" class="category" data-state-category="diaper" aria-pressed="false"><span class="category-icon-shell" aria-hidden="true"><svg class="category-glyph" viewBox="0 0 28 28" aria-hidden="true"><path class="glyph-fill" d="M3 6.5c3.5-1.7 7.5-2.4 11-2.4s7.5.7 11 2.4l-2.5 9.4c-1 4-4.4 6.9-8.5 6.9s-7.5-2.9-8.5-6.9z"/><path d="M4.2 10h4.5c2 0 2.2 3.5.2 4.5l-3.1 1.6M23.8 10h-4.5c-2 0-2.2 3.5-.2 4.5l3.1 1.6M8.5 6.1v2M19.5 6.1v2"/></svg></span><span>기저귀</span></button><button type="button" class="category" data-state-category="seat" aria-pressed="false"><span class="category-icon-shell" aria-hidden="true"><svg class="category-glyph" viewBox="0 0 28 28" aria-hidden="true"><path class="glyph-fill" d="M8 4c0-1.6 1.3-2.8 3-2.8h6c1.7 0 3 1.2 3 2.8v9.4l2.5 2.5v6.7c0 1.3-1 2.2-2.2 2.2h-2.6l-1.6-3.2h-4.2l-1.6 3.2H7.7c-1.3 0-2.2-.9-2.2-2.2v-6.7L8 13.4z"/><path d="M10 15c1-1 2.2-1.5 4-1.5s3 .5 4 1.5M11 8h6M9 18h10"/></svg></span><span>카시트</span></button></div>
+</div><section class="section recommendation"><h3>이유식 제품</h3><div class="product-card product-card--featured"><div class="product-image is-unknown" role="img" aria-label="제품 사진 미등록"><span class="pict pict-meal" aria-hidden="true"><i></i><b></b><em></em></span></div><div class="product-copy"><strong>제품명</strong><span class="meta">제품군</span><span class="price">—</span></div></div></section>
+</div><footer class="action-panel"><div class="action-area"><button type="button" class="button button--primary" aria-disabled="true" disabled>준비하기</button></div><nav class="navbar" aria-label="하단 내비게이션"><span class="nav-item"><span class="nav-icon"><span class="pict pict-home" aria-hidden="true"><i></i><b></b><em></em></span></span><span>홈</span></span><span class="nav-item is-active" aria-current="page"><span class="nav-icon"><span class="pict pict-compass" aria-hidden="true"><i></i><b></b><em></em></span></span><span>탐색</span></span><span class="nav-item"><span class="nav-icon"><span class="pict pict-box" aria-hidden="true"><i></i><b></b><em></em></span></span><span>내 제품</span></span></nav><div class="os-safe-bottom" aria-hidden="true"><div class="bottom-bar"></div></div></footer></div></figure>
+<figure class="frame s02 concept-a" id="S02-empty-search"><figcaption class="frame-name" tabindex="-1">S02 · 필요한 제품 탐색<span class="state-name">예외 · 검색 결과 없음</span><span class="state-note">검색 결과 및 빈 상태 표현은 검토용</span></figcaption>
+<div class="screen app-screen" aria-label="A · Natural Editorial · 검색 결과 없음"><div class="system-row"><span class="status-time">9:41</span><span class="status-icons" aria-hidden="true"><span class="signal"><i></i><i></i><i></i><i></i></span><span class="battery"></span></span></div><header class="appbar"><strong>베비첵</strong></header><div class="appbody"><div class="browse">
+<div class="intro"><h2>이현이에게<br>필요한 제품을<br>준비해요!</h2><span class="intro-art" aria-hidden="true"></span><p>지금 성장 단계에 맞는 제품을 확인해 보세요.</p></div>
+<div class="searchfield" aria-label="제품 및 브랜드 검색"><span class="search-icon" aria-hidden="true"></span><span>검색어 입력 예시</span></div>
+<div class="categories" aria-label="제품 카테고리"><div class="category is-selected" aria-current="true"><span class="category-icon-shell" aria-hidden="true"><svg class="category-glyph" viewBox="0 0 28 28" aria-hidden="true"><path class="glyph-fill" d="M9 10h10v12a3 3 0 0 1-3 3h-4a3 3 0 0 1-3-3z"/><path class="glyph-fill" d="M11 5.5a3 3 0 0 1 6 0V8h-6z"/><rect class="glyph-fill" x="8" y="8" width="12" height="4" rx="2"/><path d="M15 16h3M15 20h3"/></svg></span><span>젖병</span></div><div class="category"><span class="category-icon-shell" aria-hidden="true"><svg class="category-glyph" viewBox="0 0 28 28" aria-hidden="true"><path class="glyph-fill" d="M3.5 14.5c0 6.4 4.2 9.5 10.5 9.5s10.5-3.1 10.5-9.5z"/><path d="M3.5 14.5c1.8-1.7 5.8-2.5 10.5-2.5s8.7.8 10.5 2.5M14 14l6-8"/><path class="glyph-fill" d="M20 6c-1.2-.9-.8-3.1.7-4.3 1.2-.9 2.8-.4 3.3.7.6 1.5-.5 3.3-1.6 4.2z"/></svg></span><span>이유식</span></div><div class="category"><span class="category-icon-shell" aria-hidden="true"><svg class="category-glyph" viewBox="0 0 28 28" aria-hidden="true"><path class="glyph-fill" d="M3 6.5c3.5-1.7 7.5-2.4 11-2.4s7.5.7 11 2.4l-2.5 9.4c-1 4-4.4 6.9-8.5 6.9s-7.5-2.9-8.5-6.9z"/><path d="M4.2 10h4.5c2 0 2.2 3.5.2 4.5l-3.1 1.6M23.8 10h-4.5c-2 0-2.2 3.5-.2 4.5l3.1 1.6M8.5 6.1v2M19.5 6.1v2"/></svg></span><span>기저귀</span></div><div class="category"><span class="category-icon-shell" aria-hidden="true"><svg class="category-glyph" viewBox="0 0 28 28" aria-hidden="true"><path class="glyph-fill" d="M8 4c0-1.6 1.3-2.8 3-2.8h6c1.7 0 3 1.2 3 2.8v9.4l2.5 2.5v6.7c0 1.3-1 2.2-2.2 2.2h-2.6l-1.6-3.2h-4.2l-1.6 3.2H7.7c-1.3 0-2.2-.9-2.2-2.2v-6.7L8 13.4z"/><path d="M10 15c1-1 2.2-1.5 4-1.5s3 .5 4 1.5M11 8h6M9 18h10"/></svg></span><span>카시트</span></div></div>
+</div><section class="section recommendation"><h3>검색 결과</h3><div class="notice notice-neutral"><strong>검색 결과가 없어요.</strong><p>검색어를 다시 확인하거나 카테고리로 찾아보세요.</p></div></section>
+</div><footer class="action-panel"><div class="action-area"><button type="button" class="button button--primary" aria-disabled="true" disabled>준비하기</button></div><nav class="navbar" aria-label="하단 내비게이션"><span class="nav-item"><span class="nav-icon"><span class="pict pict-home" aria-hidden="true"><i></i><b></b><em></em></span></span><span>홈</span></span><span class="nav-item is-active" aria-current="page"><span class="nav-icon"><span class="pict pict-compass" aria-hidden="true"><i></i><b></b><em></em></span></span><span>탐색</span></span><span class="nav-item"><span class="nav-icon"><span class="pict pict-box" aria-hidden="true"><i></i><b></b><em></em></span></span><span>내 제품</span></span></nav><div class="os-safe-bottom" aria-hidden="true"><div class="bottom-bar"></div></div></footer></div></figure>
+<figure class="frame s02 concept-a" id="S02-purchase-incomplete"><figcaption class="frame-name" tabindex="-1">S02 · 필요한 제품 탐색<span class="state-name">예외 · 구매 취소 또는 실패</span><span class="state-note">구매·결제 경로 및 복구 방식은 미결정</span></figcaption>
+<div class="screen app-screen" aria-label="A · Natural Editorial · 구매 취소 또는 실패"><div class="system-row"><span class="status-time">9:41</span><span class="status-icons" aria-hidden="true"><span class="signal"><i></i><i></i><i></i><i></i></span><span class="battery"></span></span></div><header class="appbar"><strong>베비첵</strong></header><div class="appbody"><div class="browse">
+<div class="intro"><h2>이현이에게<br>필요한 제품을<br>준비해요!</h2><span class="intro-art" aria-hidden="true"></span><p>지금 성장 단계에 맞는 제품을 확인해 보세요.</p></div>
+<div class="searchfield" aria-label="제품 및 브랜드 검색"><span class="search-icon" aria-hidden="true"></span><span>제품, 브랜드를 검색해 보세요</span></div>
+<div class="categories" aria-label="제품 카테고리"><div class="category is-selected" aria-current="true"><span class="category-icon-shell" aria-hidden="true"><svg class="category-glyph" viewBox="0 0 28 28" aria-hidden="true"><path class="glyph-fill" d="M9 10h10v12a3 3 0 0 1-3 3h-4a3 3 0 0 1-3-3z"/><path class="glyph-fill" d="M11 5.5a3 3 0 0 1 6 0V8h-6z"/><rect class="glyph-fill" x="8" y="8" width="12" height="4" rx="2"/><path d="M15 16h3M15 20h3"/></svg></span><span>젖병</span></div><div class="category"><span class="category-icon-shell" aria-hidden="true"><svg class="category-glyph" viewBox="0 0 28 28" aria-hidden="true"><path class="glyph-fill" d="M3.5 14.5c0 6.4 4.2 9.5 10.5 9.5s10.5-3.1 10.5-9.5z"/><path d="M3.5 14.5c1.8-1.7 5.8-2.5 10.5-2.5s8.7.8 10.5 2.5M14 14l6-8"/><path class="glyph-fill" d="M20 6c-1.2-.9-.8-3.1.7-4.3 1.2-.9 2.8-.4 3.3.7.6 1.5-.5 3.3-1.6 4.2z"/></svg></span><span>이유식</span></div><div class="category"><span class="category-icon-shell" aria-hidden="true"><svg class="category-glyph" viewBox="0 0 28 28" aria-hidden="true"><path class="glyph-fill" d="M3 6.5c3.5-1.7 7.5-2.4 11-2.4s7.5.7 11 2.4l-2.5 9.4c-1 4-4.4 6.9-8.5 6.9s-7.5-2.9-8.5-6.9z"/><path d="M4.2 10h4.5c2 0 2.2 3.5.2 4.5l-3.1 1.6M23.8 10h-4.5c-2 0-2.2 3.5-.2 4.5l3.1 1.6M8.5 6.1v2M19.5 6.1v2"/></svg></span><span>기저귀</span></div><div class="category"><span class="category-icon-shell" aria-hidden="true"><svg class="category-glyph" viewBox="0 0 28 28" aria-hidden="true"><path class="glyph-fill" d="M8 4c0-1.6 1.3-2.8 3-2.8h6c1.7 0 3 1.2 3 2.8v9.4l2.5 2.5v6.7c0 1.3-1 2.2-2.2 2.2h-2.6l-1.6-3.2h-4.2l-1.6 3.2H7.7c-1.3 0-2.2-.9-2.2-2.2v-6.7L8 13.4z"/><path d="M10 15c1-1 2.2-1.5 4-1.5s3 .5 4 1.5M11 8h6M9 18h10"/></svg></span><span>카시트</span></div></div>
+</div><section class="section recommendation"><h3>이현이에게 잘 맞을 것 같은 제품</h3><div class="product-card product-card--featured"><div class="product-image has-photo" role="img" aria-label="젖병 연출 사진 (예시)"></div><div class="product-copy"><strong>A브랜드 젖병 (240mL)</strong><span class="meta">수유용품</span><span class="price">18,900원</span></div></div></section><div class="notice notice-error"><strong>구매가 완료되지 않았어요.</strong></div>
+</div><footer class="action-panel"><div class="action-area"><button type="button" class="button button--primary" aria-disabled="true" disabled>준비하기</button></div><nav class="navbar" aria-label="하단 내비게이션"><span class="nav-item"><span class="nav-icon"><span class="pict pict-home" aria-hidden="true"><i></i><b></b><em></em></span></span><span>홈</span></span><span class="nav-item is-active" aria-current="page"><span class="nav-icon"><span class="pict pict-compass" aria-hidden="true"><i></i><b></b><em></em></span></span><span>탐색</span></span><span class="nav-item"><span class="nav-icon"><span class="pict pict-box" aria-hidden="true"><i></i><b></b><em></em></span></span><span>내 제품</span></span></nav><div class="os-safe-bottom" aria-hidden="true"><div class="bottom-bar"></div></div></footer></div></figure>
+<figure class="frame standard s03" id="S03"><figcaption class="frame-name" tabindex="-1">S03 · 제품 자동 등록 완료<span class="state-name">기본 · 구매 및 자동 등록 성공</span></figcaption>
+<div class="screen app-screen"><div class="system-row"><span class="status-time">9:41</span><span class="status-icons" aria-hidden="true"><span class="signal"><i></i><i></i><i></i><i></i></span><span class="battery"></span></span></div><header class="appbar"><button type="button" class="back" data-target="S02" aria-label="이전 화면" aria-controls="S02">‹</button><strong>제품 등록</strong></header><div class="appbody success-body">
+<div class="success-intro"><div class="success-mark" aria-hidden="true">✓</div><h2>구매가 완료되었어요!</h2><p>구매한 제품이 내 제품에 자동으로 등록되었어요.</p></div>
+<div class="product-card"><div class="product-thumb thumb-bottle" role="img" aria-label="제품 이미지 (연출 이미지)"></div><div class="product-copy"><strong>A브랜드 젖병 (240mL)</strong><span class="meta">사용 시작일  6월 1일</span><span class="status-label">등록 완료</span></div></div>
+</div><footer class="action-panel"><div class="action-area"><button type="button" class="button button--primary" data-target="S04" aria-controls="S04">내 제품 보러가기</button></div><div class="os-safe-bottom" aria-hidden="true"><div class="bottom-bar"></div></div></footer></div></figure>
+<figure class="frame standard s03" id="S03-registration-failed"><figcaption class="frame-name" tabindex="-1">S03 · 제품 자동 등록 완료<span class="state-name">예외 · 자동 등록 실패</span><span class="state-note">등록 재시도 및 복구 동작은 미결정</span></figcaption>
+<div class="screen app-screen"><div class="system-row"><span class="status-time">9:41</span><span class="status-icons" aria-hidden="true"><span class="signal"><i></i><i></i><i></i><i></i></span><span class="battery"></span></span></div><header class="appbar"><button type="button" class="back" data-target="S02" aria-label="이전 화면" aria-controls="S02">‹</button><strong>제품 등록</strong></header><div class="appbody success-body">
+<div class="success-intro result-error"><div class="success-mark" aria-hidden="true">!</div><h2>제품 등록이 완료되지 않았어요.</h2><p>구매는 완료되었지만 자동 등록에 실패했어요.</p></div>
+<div class="product-card"><div class="product-thumb thumb-bottle" role="img" aria-label="제품 이미지 (연출 이미지)"></div><div class="product-copy"><strong>A브랜드 젖병 (240mL)</strong><span class="status-label badge-error">등록 미완료</span></div></div>
+</div><footer class="action-panel"><div class="os-safe-bottom" aria-hidden="true"><div class="bottom-bar"></div></div></footer></div></figure>
+<figure class="frame standard s04" id="S04"><figcaption class="frame-name" tabindex="-1">S04 · 사용 현황 관리<span class="state-name">기본 · 사용 중 탭 (1개)</span></figcaption>
+<div class="screen app-screen"><div class="system-row"><span class="status-time">9:41</span><span class="status-icons" aria-hidden="true"><span class="signal"><i></i><i></i><i></i><i></i></span><span class="battery"></span></span></div><header class="appbar"><strong>내 제품</strong></header><div class="appbody ">
+<div class="intro"><h2>이현이의 제품을<br>보관해요</h2><p>사용 중인 제품을 한곳에서 관리해요.</p></div>
+<div class="tabs" role="group" aria-label="제품 상태"><button type="button" class="tab active" data-state-tab="S04" aria-pressed="true">사용 중 1</button><button type="button" class="tab" data-state-tab="S04-pending-empty" aria-pressed="false">교체 예정 0</button><button type="button" class="tab" data-state-tab="S04-graduated-empty" aria-pressed="false">졸업 0</button></div>
+<section class="section"><h3>사용 중인 제품</h3><div class="product-card"><div class="product-thumb thumb-bottle" role="img" aria-label="제품 이미지 (연출 이미지)"></div><div class="product-copy"><strong>A브랜드 젖병 (240mL)</strong><span class="meta">사용 시작일  6월 1일</span><span class="status-label">사용 중 · 0일</span></div></div></section>
+</div><footer class="action-panel"><nav class="navbar" aria-label="하단 내비게이션"><span class="nav-item"><span class="nav-icon"><span class="pict pict-home" aria-hidden="true"><i></i><b></b><em></em></span></span><span>홈</span></span><span class="nav-item"><span class="nav-icon"><span class="pict pict-compass" aria-hidden="true"><i></i><b></b><em></em></span></span><span>탐색</span></span><span class="nav-item is-active"><span class="nav-icon"><span class="pict pict-box" aria-hidden="true"><i></i><b></b><em></em></span></span><span>내 제품</span></span></nav><div class="os-safe-bottom" aria-hidden="true"><div class="bottom-bar"></div></div></footer></div></figure>
+<figure class="frame standard s04" id="S04-pending-empty"><figcaption class="frame-name" tabindex="-1">S04 · 사용 현황 관리<span class="state-name">상태 · 교체 예정 탭 (0개)</span></figcaption>
+<div class="screen app-screen"><div class="system-row"><span class="status-time">9:41</span><span class="status-icons" aria-hidden="true"><span class="signal"><i></i><i></i><i></i><i></i></span><span class="battery"></span></span></div><header class="appbar"><strong>내 제품</strong></header><div class="appbody ">
+<div class="intro"><h2>이현이의 제품을<br>보관해요</h2><p>사용 중인 제품을 한곳에서 관리해요.</p></div>
+<div class="tabs" role="group" aria-label="제품 상태"><button type="button" class="tab" data-state-tab="S04" aria-pressed="false">사용 중 1</button><button type="button" class="tab active" data-state-tab="S04-pending-empty" aria-pressed="true">교체 예정 0</button><button type="button" class="tab" data-state-tab="S04-graduated-empty" aria-pressed="false">졸업 0</button></div>
+<section class="section"><h3>교체 예정 제품</h3><div class="summary-panel"><strong>교체 예정 제품이 없어요.</strong></div></section>
+</div><footer class="action-panel"><nav class="navbar" aria-label="하단 내비게이션"><span class="nav-item"><span class="nav-icon"><span class="pict pict-home" aria-hidden="true"><i></i><b></b><em></em></span></span><span>홈</span></span><span class="nav-item"><span class="nav-icon"><span class="pict pict-compass" aria-hidden="true"><i></i><b></b><em></em></span></span><span>탐색</span></span><span class="nav-item is-active"><span class="nav-icon"><span class="pict pict-box" aria-hidden="true"><i></i><b></b><em></em></span></span><span>내 제품</span></span></nav><div class="os-safe-bottom" aria-hidden="true"><div class="bottom-bar"></div></div></footer></div></figure>
+<figure class="frame standard s04" id="S04-graduated-empty"><figcaption class="frame-name" tabindex="-1">S04 · 사용 현황 관리<span class="state-name">상태 · 졸업 탭 (0개)</span><span class="state-note">졸업 처리 및 처분 기능은 후속 설계 범위</span></figcaption>
+<div class="screen app-screen"><div class="system-row"><span class="status-time">9:41</span><span class="status-icons" aria-hidden="true"><span class="signal"><i></i><i></i><i></i><i></i></span><span class="battery"></span></span></div><header class="appbar"><strong>내 제품</strong></header><div class="appbody ">
+<div class="intro"><h2>이현이의 제품을<br>보관해요</h2><p>사용 중인 제품을 한곳에서 관리해요.</p></div>
+<div class="tabs" role="group" aria-label="제품 상태"><button type="button" class="tab" data-state-tab="S04" aria-pressed="false">사용 중 1</button><button type="button" class="tab" data-state-tab="S04-pending-empty" aria-pressed="false">교체 예정 0</button><button type="button" class="tab active" data-state-tab="S04-graduated-empty" aria-pressed="true">졸업 0</button></div>
+<section class="section"><h3>졸업한 제품</h3><div class="summary-panel"><strong>졸업한 제품이 없어요.</strong></div></section>
+</div><footer class="action-panel"><nav class="navbar" aria-label="하단 내비게이션"><span class="nav-item"><span class="nav-icon"><span class="pict pict-home" aria-hidden="true"><i></i><b></b><em></em></span></span><span>홈</span></span><span class="nav-item"><span class="nav-icon"><span class="pict pict-compass" aria-hidden="true"><i></i><b></b><em></em></span></span><span>탐색</span></span><span class="nav-item is-active"><span class="nav-icon"><span class="pict pict-box" aria-hidden="true"><i></i><b></b><em></em></span></span><span>내 제품</span></span></nav><div class="os-safe-bottom" aria-hidden="true"><div class="bottom-bar"></div></div></footer></div></figure>
+<figure class="frame standard s04" id="S04-empty"><figcaption class="frame-name" tabindex="-1">S04 · 사용 현황 관리<span class="state-name">예외 · 등록 제품 없음</span><span class="state-note">빈 상태의 등록 진입 방식은 미결정</span></figcaption>
+<div class="screen app-screen"><div class="system-row"><span class="status-time">9:41</span><span class="status-icons" aria-hidden="true"><span class="signal"><i></i><i></i><i></i><i></i></span><span class="battery"></span></span></div><header class="appbar"><strong>내 제품</strong></header><div class="appbody ">
+<div class="intro"><h2>이현이의 제품을<br>보관해요</h2><p>사용 중인 제품을 한곳에서 관리해요.</p></div>
+<div class="tabs" aria-label="제품 상태"><span class="tab active">사용 중 0</span><span class="tab">교체 예정 0</span><span class="tab">졸업 0</span></div>
+<section class="section"><h3>사용 중인 제품</h3><div class="summary-panel"><strong>등록된 제품이 없어요.</strong></div></section>
+</div><footer class="action-panel"><nav class="navbar" aria-label="하단 내비게이션"><span class="nav-item"><span class="nav-icon"><span class="pict pict-home" aria-hidden="true"><i></i><b></b><em></em></span></span><span>홈</span></span><span class="nav-item"><span class="nav-icon"><span class="pict pict-compass" aria-hidden="true"><i></i><b></b><em></em></span></span><span>탐색</span></span><span class="nav-item is-active"><span class="nav-icon"><span class="pict pict-box" aria-hidden="true"><i></i><b></b><em></em></span></span><span>내 제품</span></span></nav><div class="os-safe-bottom" aria-hidden="true"><div class="bottom-bar"></div></div></footer></div></figure>
+<figure class="frame lock-frame s05" id="S05"><figcaption class="frame-name" tabindex="-1">S05 · 교체 시점 선제 알림 (2개월 뒤)<span class="state-name">기본 · 재확인 알림 수신</span></figcaption>
+<div class="screen" aria-label="제품의 재확인 시점 알림"><div class="system-row" aria-hidden="true"><span class="signal"><i></i><i></i><i></i><i></i></span><span class="battery"></span></div><div class="clock"><time>10:24</time><p class="date">8월 1일</p></div><article class="notification"><header class="notice-head"><span class="app-icon" aria-hidden="true"><span class="brand-mark"></span></span><span class="app-name">베비첵</span><span class="recency">지금</span></header><div class="notice-content"><div class="product-image child-profile" role="img" aria-label="이현이 프로필 이미지 (예시)"></div><div class="notice-copy"><h3>이현이의 젖병을 다시 확인할 때예요!</h3><p>등록 후 2개월이 지났어요. 제품의 사용 상태를 확인해 보세요.</p></div></div><div class="cta-wrap"><button type="button" class="cta" data-target="S06" aria-controls="S06">제품 상태 확인하기</button></div></article><div class="bottom-bar" aria-hidden="true"></div></div></figure>
+<figure class="frame lock-frame s05" id="S05-no-notification"><figcaption class="frame-name" tabindex="-1">S05 · 교체 시점 선제 알림 (2개월 뒤)<span class="state-name">예외 · 알림 미수신</span><span class="state-note">알림 미확인 시 재안내 및 사용 종료 제품 알림 처리 정책은 미결정</span></figcaption>
+<div class="screen" aria-label="제품의 재확인 시점 알림"><div class="system-row" aria-hidden="true"><span class="signal"><i></i><i></i><i></i><i></i></span><span class="battery"></span></div><div class="clock"><time>10:24</time><p class="date">8월 1일</p></div><div class="bottom-bar" aria-hidden="true"></div></div></figure>
+<figure class="frame standard s06" id="S06"><figcaption class="frame-name" tabindex="-1">S06 · 제품 상태 확인 및 교체 판단<span class="state-name">기본 · 체크리스트 미선택</span><span class="state-note">계속 사용하기·나중에 다시 확인의 후속 상태는 미결정</span></figcaption>
+<div class="screen app-screen"><div class="system-row"><span class="status-time">9:41</span><span class="status-icons" aria-hidden="true"><span class="signal"><i></i><i></i><i></i><i></i></span><span class="battery"></span></span></div><header class="appbar"><button type="button" class="back" data-target="S04" aria-label="이전 화면" aria-controls="S04">‹</button><strong>내 제품 상세</strong></header><div class="appbody compact">
+<div class="product-card"><div class="product-thumb thumb-bottle" role="img" aria-label="제품 이미지 (연출 이미지)"></div><div class="product-copy"><strong>A브랜드 젖병 (240mL)</strong><span class="meta">현재 사용 중</span></div></div>
+<div class="summary-panel notice-attention"><strong>제품을 다시 확인할 시기예요.</strong><p>등록 후 2개월이 지났어요.</p></div>
+<div class="info-rows"><div class="info-row"><span>사용 시작일</span><strong>6월 1일</strong></div><div class="info-row"><span>현재 사용 기간</span><strong>2개월</strong></div><div class="info-row"><span>재확인 예정일</span><strong>8월 1일</strong></div></div>
+<section class="section"><h3>제품 상태를 확인해 주세요.</h3><p>제품별 사용 기준과 실제 상태를 함께 확인한 뒤 교체 여부를 결정해요.</p><div class="checklist"><label><input type="checkbox" data-check-index="0"><span class="static-control checkbox" aria-hidden="true"></span>변색이나 손상이 있나요?</label><label><input type="checkbox" data-check-index="1"><span class="static-control checkbox" aria-hidden="true"></span>사용 중 불편함이 있나요?</label></div></section>
+</div><footer class="action-panel"><div class="action-area"><button type="button" class="button button--primary" data-target="S07" aria-controls="S07">교체 준비하기</button><div class="action-row"><div class="button button--secondary">계속 사용하기</div><div class="button button--secondary">나중에 다시 확인</div></div></div><div class="os-safe-bottom" aria-hidden="true"><div class="bottom-bar"></div></div></footer></div></figure>
+<figure class="frame standard s06" id="S06-checked"><figcaption class="frame-name" tabindex="-1">S06 · 제품 상태 확인 및 교체 판단<span class="state-name">상태 · 체크 항목 선택</span><span class="state-note">체크만으로 자동 교체 판단하지 않음</span></figcaption>
+<div class="screen app-screen"><div class="system-row"><span class="status-time">9:41</span><span class="status-icons" aria-hidden="true"><span class="signal"><i></i><i></i><i></i><i></i></span><span class="battery"></span></span></div><header class="appbar"><button type="button" class="back" data-target="S04" aria-label="이전 화면" aria-controls="S04">‹</button><strong>내 제품 상세</strong></header><div class="appbody compact">
+<div class="product-card"><div class="product-thumb thumb-bottle" role="img" aria-label="제품 이미지 (연출 이미지)"></div><div class="product-copy"><strong>A브랜드 젖병 (240mL)</strong><span class="meta">현재 사용 중</span></div></div>
+<div class="summary-panel notice-attention"><strong>제품을 다시 확인할 시기예요.</strong><p>등록 후 2개월이 지났어요.</p></div>
+<div class="info-rows"><div class="info-row"><span>사용 시작일</span><strong>6월 1일</strong></div><div class="info-row"><span>현재 사용 기간</span><strong>2개월</strong></div><div class="info-row"><span>재확인 예정일</span><strong>8월 1일</strong></div></div>
+<section class="section"><h3>제품 상태를 확인해 주세요.</h3><p>제품별 사용 기준과 실제 상태를 함께 확인한 뒤 교체 여부를 결정해요.</p><div class="checklist"><label><input type="checkbox" data-check-index="0" checked><span class="static-control checkbox is-checked" aria-hidden="true"></span>변색이나 손상이 있나요?</label><label><input type="checkbox" data-check-index="1"><span class="static-control checkbox" aria-hidden="true"></span>사용 중 불편함이 있나요?</label></div></section>
+</div><footer class="action-panel"><div class="action-area"><button type="button" class="button button--primary" data-target="S07" aria-controls="S07">교체 준비하기</button><div class="action-row"><div class="button button--secondary">계속 사용하기</div><div class="button button--secondary">나중에 다시 확인</div></div></div><div class="os-safe-bottom" aria-hidden="true"><div class="bottom-bar"></div></div></footer></div></figure>
+<figure class="frame standard s06" id="S06-insufficient"><figcaption class="frame-name" tabindex="-1">S06 · 제품 상태 확인 및 교체 판단<span class="state-name">예외 · 사용 정보 부족</span><span class="state-note">정보 부족 시 이동 조건 및 체크 필수 여부는 미결정</span></figcaption>
+<div class="screen app-screen"><div class="system-row"><span class="status-time">9:41</span><span class="status-icons" aria-hidden="true"><span class="signal"><i></i><i></i><i></i><i></i></span><span class="battery"></span></span></div><header class="appbar"><button type="button" class="back" data-target="S04" aria-label="이전 화면" aria-controls="S04">‹</button><strong>내 제품 상세</strong></header><div class="appbody compact">
+<div class="product-card"><div class="product-thumb thumb-bottle" role="img" aria-label="제품 이미지 (연출 이미지)"></div><div class="product-copy"><strong>A브랜드 젖병 (240mL)</strong><span class="meta">현재 사용 중</span></div></div>
+<div class="summary-panel notice-attention"><strong>사용 정보를 확인할 수 없어요.</strong><p>제품 상태와 제품별 사용 기준을 확인해 주세요.</p></div>
+<div class="info-rows"><div class="info-row"><span>사용 시작일</span><strong>—</strong></div><div class="info-row"><span>현재 사용 기간</span><strong>—</strong></div><div class="info-row"><span>재확인 예정일</span><strong>—</strong></div></div>
+<section class="section"><h3>제품 상태를 확인해 주세요.</h3><p>제품별 사용 기준과 실제 상태를 함께 확인한 뒤 교체 여부를 결정해요.</p><div class="checklist"><label><span class="static-control checkbox" role="checkbox" aria-checked="false" aria-disabled="true"></span>변색이나 손상이 있나요?</label><label><span class="static-control checkbox" role="checkbox" aria-checked="false" aria-disabled="true"></span>사용 중 불편함이 있나요?</label></div></section>
+</div><footer class="action-panel"><div class="action-area"><button type="button" class="button button--secondary" aria-disabled="true" disabled>교체 준비하기</button><div class="action-row"><div class="button button--secondary">계속 사용하기</div><div class="button button--secondary">나중에 다시 확인</div></div></div><div class="os-safe-bottom" aria-hidden="true"><div class="bottom-bar"></div></div></footer></div></figure>
+<figure class="frame standard s07" id="S07"><figcaption class="frame-name" tabindex="-1">S07 · 다음 단계 제품 추천 및 비교<span class="state-name">기본 · A브랜드 선택</span></figcaption>
+<div class="screen app-screen"><div class="system-row"><span class="status-time">9:41</span><span class="status-icons" aria-hidden="true"><span class="signal"><i></i><i></i><i></i><i></i></span><span class="battery"></span></span></div><header class="appbar"><button type="button" class="back" data-target="S06" aria-label="이전 화면" aria-controls="S06">‹</button><strong>다음 단계 젖병 추천</strong></header><div class="appbody compact">
+<div class="intro"><h2>다음 단계에 맞는<br>젖병을 준비해요.</h2><span class="recommendation-art" aria-hidden="true"></span><p>이현이 · 생후 8개월 / 현재 젖병 240mL</p></div>
+<section class="section" role="radiogroup" aria-label="다음 성장 단계 제품 후보"><h3>다음 성장 단계 제품 후보</h3><button type="button" class="option-card" role="radio" data-state-product="S07" aria-checked="true" tabindex="0"><span class="product-thumb thumb-a" role="img" aria-label="A브랜드 젖병 이미지 (연출 이미지)"></span><span class="option-copy"><strong>A브랜드 젖병</strong><span class="option-meta">용량 330mL · 9~12개월(예시)</span><span>특징: 넓은 입구</span></span><span class="static-control radio is-checked" aria-hidden="true"></span></button><button type="button" class="option-card" role="radio" data-state-product="S07-select-b" aria-checked="false" tabindex="-1"><span class="product-thumb thumb-b" role="img" aria-label="B브랜드 젖병 이미지 (연출 이미지)"></span><span class="option-copy"><strong>B브랜드 젖병</strong><span class="option-meta">용량 330mL · 9~12개월(예시)</span><span>특징: 슬림한 형태</span></span><span class="static-control radio" aria-hidden="true"></span></button><p class="small-note">아이의 성장 상태와 제품별 사용 기준을 함께 확인해 주세요.</p></section>
+</div><footer class="action-panel"><div class="action-area"><button type="button" class="button button--primary" data-target="S08" aria-controls="S08">선택한 제품 저장하기</button></div><div class="os-safe-bottom" aria-hidden="true"><div class="bottom-bar"></div></div></footer></div></figure>
+<figure class="frame standard s07" id="S07-select-b"><figcaption class="frame-name" tabindex="-1">S07 · 다음 단계 제품 추천 및 비교<span class="state-name">상태 · B브랜드 선택</span></figcaption>
+<div class="screen app-screen"><div class="system-row"><span class="status-time">9:41</span><span class="status-icons" aria-hidden="true"><span class="signal"><i></i><i></i><i></i><i></i></span><span class="battery"></span></span></div><header class="appbar"><button type="button" class="back" data-target="S06" aria-label="이전 화면" aria-controls="S06">‹</button><strong>다음 단계 젖병 추천</strong></header><div class="appbody compact">
+<div class="intro"><h2>다음 단계에 맞는<br>젖병을 준비해요.</h2><span class="recommendation-art" aria-hidden="true"></span><p>이현이 · 생후 8개월 / 현재 젖병 240mL</p></div>
+<section class="section" role="radiogroup" aria-label="다음 성장 단계 제품 후보"><h3>다음 성장 단계 제품 후보</h3><button type="button" class="option-card" role="radio" data-state-product="S07" aria-checked="false" tabindex="-1"><span class="product-thumb thumb-a" role="img" aria-label="A브랜드 젖병 이미지 (연출 이미지)"></span><span class="option-copy"><strong>A브랜드 젖병</strong><span class="option-meta">용량 330mL · 9~12개월(예시)</span><span>특징: 넓은 입구</span></span><span class="static-control radio" aria-hidden="true"></span></button><button type="button" class="option-card" role="radio" data-state-product="S07-select-b" aria-checked="true" tabindex="0"><span class="product-thumb thumb-b" role="img" aria-label="B브랜드 젖병 이미지 (연출 이미지)"></span><span class="option-copy"><strong>B브랜드 젖병</strong><span class="option-meta">용량 330mL · 9~12개월(예시)</span><span>특징: 슬림한 형태</span></span><span class="static-control radio is-checked" aria-hidden="true"></span></button><p class="small-note">아이의 성장 상태와 제품별 사용 기준을 함께 확인해 주세요.</p></section>
+</div><footer class="action-panel"><div class="action-area"><button type="button" class="button button--primary" data-target="S08" aria-controls="S08">선택한 제품 저장하기</button></div><div class="os-safe-bottom" aria-hidden="true"><div class="bottom-bar"></div></div></footer></div></figure>
+<figure class="frame standard s07" id="S07-no-candidates"><figcaption class="frame-name" tabindex="-1">S07 · 다음 단계 제품 추천 및 비교<span class="state-name">예외 · 추천 후보 없음</span><span class="state-note">대체 추천 및 탐색 경로는 미결정</span></figcaption>
+<div class="screen app-screen"><div class="system-row"><span class="status-time">9:41</span><span class="status-icons" aria-hidden="true"><span class="signal"><i></i><i></i><i></i><i></i></span><span class="battery"></span></span></div><header class="appbar"><button type="button" class="back" data-target="S06" aria-label="이전 화면" aria-controls="S06">‹</button><strong>다음 단계 젖병 추천</strong></header><div class="appbody compact">
+<div class="intro"><h2>다음 단계에 맞는<br>젖병을 준비해요.</h2><span class="recommendation-art" aria-hidden="true"></span><p>이현이 · 생후 8개월 / 현재 젖병 240mL</p></div>
+<section class="section"><h3>다음 성장 단계 제품 후보</h3><div class="summary-panel"><strong>추천 후보가 없어요.</strong></div></section>
+</div><footer class="action-panel"><div class="action-area"><button type="button" class="button button--secondary" aria-disabled="true" disabled>선택한 제품 저장하기</button></div><div class="os-safe-bottom" aria-hidden="true"><div class="bottom-bar"></div></div></footer></div></figure>
+<figure class="frame standard s07" id="S07-insufficient-evidence"><figcaption class="frame-name" tabindex="-1">S07 · 다음 단계 제품 추천 및 비교<span class="state-name">예외 · 추천 근거 부족</span><span class="state-note">부족한 정보의 보완·추천 정책은 미결정</span></figcaption>
+<div class="screen app-screen"><div class="system-row"><span class="status-time">9:41</span><span class="status-icons" aria-hidden="true"><span class="signal"><i></i><i></i><i></i><i></i></span><span class="battery"></span></span></div><header class="appbar"><button type="button" class="back" data-target="S06" aria-label="이전 화면" aria-controls="S06">‹</button><strong>다음 단계 젖병 추천</strong></header><div class="appbody compact">
+<div class="intro"><h2>다음 단계에 맞는<br>젖병을 준비해요.</h2><span class="recommendation-art" aria-hidden="true"></span><p>이현이 · 생후 8개월 / 현재 젖병 240mL</p></div>
+<section class="section"><h3>다음 성장 단계 제품 후보</h3><div class="summary-panel notice-attention"><strong>추천에 필요한 정보를 충분히 확인하지 못했어요.</strong><p>아이의 성장 상태와 제품별 사용 기준을 함께 확인해 주세요.</p></div></section>
+</div><footer class="action-panel"><div class="action-area"><button type="button" class="button button--secondary" aria-disabled="true" disabled>선택한 제품 저장하기</button></div><div class="os-safe-bottom" aria-hidden="true"><div class="bottom-bar"></div></div></footer></div></figure>
+<figure class="frame standard s07" id="S07-save-failed"><figcaption class="frame-name" tabindex="-1">S07 · 다음 단계 제품 추천 및 비교<span class="state-name">예외 · 제품 저장 실패</span><span class="state-note">저장 실패 후 복구 방식은 미결정</span></figcaption>
+<div class="screen app-screen"><div class="system-row"><span class="status-time">9:41</span><span class="status-icons" aria-hidden="true"><span class="signal"><i></i><i></i><i></i><i></i></span><span class="battery"></span></span></div><header class="appbar"><button type="button" class="back" data-target="S06" aria-label="이전 화면" aria-controls="S06">‹</button><strong>다음 단계 젖병 추천</strong></header><div class="appbody compact">
+<div class="intro"><h2>다음 단계에 맞는<br>젖병을 준비해요.</h2><span class="recommendation-art" aria-hidden="true"></span><p>이현이 · 생후 8개월 / 현재 젖병 240mL</p></div>
+<section class="section"><h3>다음 성장 단계 제품 후보</h3><label class="option-card"><div class="product-thumb thumb-a" role="img" aria-label="A브랜드 젖병 이미지 (연출 이미지)"></div><span class="option-copy"><strong>A브랜드 젖병</strong><span class="option-meta">용량 330mL · 9~12개월(예시)</span><span>특징: 넓은 입구</span></span><span class="static-control radio is-checked" role="radio" aria-checked="true" aria-disabled="true"></span></label><label class="option-card"><div class="product-thumb thumb-b" role="img" aria-label="B브랜드 젖병 이미지 (연출 이미지)"></div><span class="option-copy"><strong>B브랜드 젖병</strong><span class="option-meta">용량 330mL · 9~12개월(예시)</span><span>특징: 슬림한 형태</span></span><span class="static-control radio" role="radio" aria-checked="false" aria-disabled="true"></span></label><p class="small-note">아이의 성장 상태와 제품별 사용 기준을 함께 확인해 주세요.</p></section><div class="summary-panel notice-error"><strong>선택한 제품을 저장하지 못했어요.</strong></div>
+</div><footer class="action-panel"><div class="action-area"><button type="button" class="button button--secondary" aria-disabled="true" disabled>선택한 제품 저장하기</button></div><div class="os-safe-bottom" aria-hidden="true"><div class="bottom-bar"></div></div></footer></div></figure>
+<figure class="frame standard s08" id="S08"><figcaption class="frame-name" tabindex="-1">S08 · 다음 단계 제품 준비 완료<span class="state-name">기본 · 다음 제품 저장 완료</span><span class="state-note">저장 완료는 실제 교체 완료와 구분</span></figcaption>
+<div class="screen app-screen"><div class="system-row"><span class="status-time">9:41</span><span class="status-icons" aria-hidden="true"><span class="signal"><i></i><i></i><i></i><i></i></span><span class="battery"></span></span></div><header class="appbar"><button type="button" class="back" data-target="S07" aria-label="이전 화면" aria-controls="S07">‹</button><strong>제품 준비 완료</strong></header><div class="appbody success-body">
+<div class="success-intro"><div class="success-mark" aria-hidden="true">✓</div><h2>다음 단계 제품이<br>저장되었어요!</h2><p>바로 구매하거나 필요한 시기에<br>알림을 받을 수 있어요.</p></div>
+</div><footer class="action-panel"><div class="action-area"><div class="button button--primary">구매하러 가기</div><div class="button button--secondary">구매 시점 알림받기</div></div><div class="os-safe-bottom" aria-hidden="true"><div class="bottom-bar"></div></div></footer></div></figure>
+<figure class="frame standard s08" id="S08-purchase-link-failed"><figcaption class="frame-name" tabindex="-1">S08 · 다음 단계 제품 준비 완료<span class="state-name">예외 · 구매 연결 실패</span><span class="state-note">구매 연결 실패 후 처리 정책은 미결정</span></figcaption>
+<div class="screen app-screen"><div class="system-row"><span class="status-time">9:41</span><span class="status-icons" aria-hidden="true"><span class="signal"><i></i><i></i><i></i><i></i></span><span class="battery"></span></span></div><header class="appbar"><button type="button" class="back" data-target="S07" aria-label="이전 화면" aria-controls="S07">‹</button><strong>제품 준비 완료</strong></header><div class="appbody success-body">
+<div class="success-intro"><div class="success-mark" aria-hidden="true">✓</div><h2>다음 단계 제품이<br>저장되었어요!</h2><p>바로 구매하거나 필요한 시기에<br>알림을 받을 수 있어요.</p></div>
+</div><footer class="action-panel"><div class="action-area"><div class="summary-panel notice-error"><strong>구매 페이지에 연결하지 못했어요.</strong></div><div class="button button--primary">구매하러 가기</div><div class="button button--secondary">구매 시점 알림받기</div></div><div class="os-safe-bottom" aria-hidden="true"><div class="bottom-bar"></div></div></footer></div></figure>
+<figure class="frame standard s08" id="S08-reminder-failed"><figcaption class="frame-name" tabindex="-1">S08 · 다음 단계 제품 준비 완료<span class="state-name">예외 · 알림 설정 실패</span><span class="state-note">알림 설정·복구 정책은 미결정</span></figcaption>
+<div class="screen app-screen"><div class="system-row"><span class="status-time">9:41</span><span class="status-icons" aria-hidden="true"><span class="signal"><i></i><i></i><i></i><i></i></span><span class="battery"></span></span></div><header class="appbar"><button type="button" class="back" data-target="S07" aria-label="이전 화면" aria-controls="S07">‹</button><strong>제품 준비 완료</strong></header><div class="appbody success-body">
+<div class="success-intro"><div class="success-mark" aria-hidden="true">✓</div><h2>다음 단계 제품이<br>저장되었어요!</h2><p>바로 구매하거나 필요한 시기에<br>알림을 받을 수 있어요.</p></div>
+</div><footer class="action-panel"><div class="action-area"><div class="summary-panel notice-error"><strong>구매 시점 알림 설정이 완료되지 않았어요.</strong></div><div class="button button--primary">구매하러 가기</div><div class="button button--secondary">구매 시점 알림받기</div></div><div class="os-safe-bottom" aria-hidden="true"><div class="bottom-bar"></div></div></footer></div></figure>
+</section></main>
+<script>
+/*
+ * Babycheck · interaction.md §2–4
+ * The 24 original frames remain in the DOM. Review mode is session-memory only.
+ * Linked CTA/back actions, S04 normal tabs and S07 normal product choices
+ * navigate to an existing frame.
+ * Other unlinked controls remain static. No purchase, registration, save, or notification API.
+ */
+(() => {
+  "use strict";
+
+  const flow = document.querySelector(".flow-grid");
+  if (!flow) return;
+  const review = flow.closest(".flow-review");
+  const viewSelect = document.getElementById("flow-screen-select");
+  const viewHeading = review.querySelector(".flow-header h1");
+  const viewSummary = review.querySelector(".flow-header > p");
+  const originalHeading = viewHeading.textContent;
+  const originalSummary = viewSummary.textContent;
+
+  // Numeric codes are exactly the 1–24 order defined in interaction.md.
+  const stateIds = Object.freeze([
+    "S01", "S02", "S02-category", "S02-empty-search",
+    "S02-purchase-incomplete", "S03", "S03-registration-failed",
+    "S04", "S04-pending-empty", "S04-graduated-empty", "S04-empty",
+    "S05", "S05-no-notification", "S06", "S06-checked",
+    "S06-insufficient", "S07", "S07-select-b", "S07-no-candidates",
+    "S07-insufficient-evidence", "S07-save-failed", "S08",
+    "S08-purchase-link-failed", "S08-reminder-failed"
+  ]);
+  const stateById = new Map(stateIds.map((id, index) => [id, index + 1]));
+
+  // Normal CTA transitions and explicit back routes from the approved table.
+  // S04 -> S05 is intentionally absent: it is a separately reviewed scene.
+  const ctaRoutes = Object.freeze({
+    1: 2, 2: 6, 6: 8, 12: 14, 14: 17, 15: 17, 17: 22, 18: 22
+  });
+  const backRoutes = Object.freeze({
+    6: 2, 7: 2, 14: 8, 15: 8, 16: 8,
+    17: 14, 18: 14, 19: 14, 20: 14, 21: 14,
+    22: 17, 23: 17, 24: 17
+  });
+
+  // BUG-001 / BUG-002: explicit, scoped state groups; no product-data changes.
+  const productChoiceStates = Object.freeze([17, 18]);
+  const productTabStates = Object.freeze([8, 9, 10]);
+
+  // BUG-003 / BUG-004: UI-only selection; no new product or lifecycle data.
+  const categoryLabels = Object.freeze({ bottle: "젖병", meal: "이유식", diaper: "기저귀", seat: "카시트" });
+  const categoryStates = Object.freeze([2, 3]);
+  const checklistStates = Object.freeze([14, 15]);
+
+  let currentState = 1;
+  let transitionLock = 0;
+  let viewMode = "all";
+
+  // Review controls are not part of the product UI or product state.
+  // Keep the original frames in the DOM; only their visibility changes.
+  function setReviewView(frame = null) {
+    viewMode = frame ? "single" : "all";
+    review.dataset.view = viewMode;
+    for (const id of stateIds) {
+      const candidate = document.getElementById(id);
+      if (candidate && flow.contains(candidate)) {
+        candidate.hidden = Boolean(frame && candidate !== frame);
+      }
+    }
+    viewSelect.value = frame ? frame.id : "all";
+    viewHeading.textContent = frame ? "개별 화면 UI 디자인" : originalHeading;
+    viewSummary.textContent = frame ? "S01–S08 · 브라우저 가로 폭에 맞춤" : originalSummary;
+  }
+
+  function moveToFrame(frame) {
+    if (viewMode === "single") {
+      // Make the destination visible before the approved transition commits.
+      setReviewView(frame);
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    } else {
+      frame.scrollIntoView({ block: "start", inline: "nearest", behavior: "instant" });
+    }
+  }
+
+  function initReviewSelector() {
+    const groups = new Map();
+    for (const id of stateIds) {
+      const frame = document.getElementById(id);
+      if (!frame || !flow.contains(frame)) continue;
+      const base = id.split("-")[0];
+      const caption = frame.querySelector(".frame-name");
+      const state = frame.querySelector(".state-name");
+      if (!groups.has(base)) {
+        const group = document.createElement("optgroup");
+        group.label = caption?.firstChild?.textContent.trim() || base;
+        groups.set(base, group);
+        viewSelect.append(group);
+      }
+      const option = document.createElement("option");
+      option.value = id;
+      option.textContent = base + " · " + (state?.textContent.trim() || "기본");
+      groups.get(base).append(option);
+    }
+    setReviewView();
+    viewSelect.addEventListener("change", () => {
+      if (transitionLock !== 0) {
+        viewSelect.value = viewMode === "all" ? "all" : stateIds[currentState - 1];
+        return;
+      }
+      if (viewSelect.value === "all") {
+        setReviewView();
+      } else {
+        const frame = frameForCode(stateById.get(viewSelect.value));
+        if (!frame) {
+          viewSelect.value = viewMode === "all" ? "all" : stateIds[currentState - 1];
+          return;
+        }
+        // Explicit review starts from the original independent example.
+        if (codeForFrame(frame) === 3) renderCategory(frame, "meal");
+        if (codeForFrame(frame) === 15) renderChecks(frame, [true, false]);
+        setReviewView(frame);
+        reviewFrame(frame);
+      }
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    });
+  }
+
+  // These data attributes expose the current state for inspection without
+  // adding UI, changing layout, or persisting information across reloads.
+  function publishState() {
+    flow.dataset.currentState = String(currentState);
+    flow.dataset.transitionLock = String(transitionLock);
+  }
+
+  function frameForCode(code) {
+    const id = stateIds[code - 1];
+    if (!id) return null;
+    const frame = document.getElementById(id);
+    return frame && frame.matches("figure.frame") && flow.contains(frame)
+      ? frame
+      : null;
+  }
+
+  function codeForFrame(frame) {
+    if (!frame || !flow.contains(frame)) return null;
+    const code = stateById.get(frame.id);
+    return code && frameForCode(code) === frame ? code : null;
+  }
+
+  function reviewFrame(frame) {
+    if (transitionLock !== 0) return;
+    const code = codeForFrame(frame);
+    if (code === null) return;
+    currentState = code;
+    publishState();
+  }
+
+  function unlock() {
+    transitionLock = 0;
+    publishState();
+  }
+
+  // The existing two example frames remain the source of visual styles and codes.
+  function categoryFor(frame) {
+    return frame.querySelector("button[data-state-category][aria-pressed='true']")?.dataset.stateCategory;
+  }
+
+  function renderCategory(frame, key) {
+    for (const button of frame.querySelectorAll("button[data-state-category]")) {
+      const selected = button.dataset.stateCategory === key;
+      button.classList.toggle("is-selected", selected);
+      button.setAttribute("aria-pressed", String(selected));
+      if (selected) button.setAttribute("aria-current", "true");
+      else button.removeAttribute("aria-current");
+    }
+    if (frame.id === "S02-category") {
+      // The existing placeholder card/disabled CTA are reused, not fabricated products.
+      frame.querySelector(".recommendation h3").textContent = categoryLabels[key] + " 제품";
+      frame.querySelector(".product-image .pict").className = "pict pict-" + key;
+      frame.querySelector(".app-screen").setAttribute("aria-label", "A · Natural Editorial · 카테고리 변경 · " + categoryLabels[key] + " 선택");
+    }
+  }
+
+  function checkInputs(frame) {
+    return Array.from(frame.querySelectorAll("input[data-check-index]"));
+  }
+
+  function readChecks(frame) {
+    return checkInputs(frame).map(input => input.checked);
+  }
+
+  function renderChecks(frame, values) {
+    checkInputs(frame).forEach((input, index) => {
+      input.checked = Boolean(values[index]);
+      input.nextElementSibling.classList.toggle("is-checked", input.checked);
+    });
+  }
+
+  // Keep the shared transition safeguards; within-frame updates do not scroll.
+  // A native checkbox may be toggled twice quickly, so do not debounce its change event.
+  function commitSelection(source, destination, apply, restore, focusSelector, settle) {
+    const sourceCode = codeForFrame(source);
+    const nextCode = codeForFrame(destination);
+    if (transitionLock !== 0 || sourceCode === null || nextCode === null) {
+      restore();
+      return;
+    }
+    transitionLock = 1;
+    publishState();
+    try {
+      apply();
+      if (source !== destination) {
+        const scrollTop = source.querySelector(".appbody")?.scrollTop || 0;
+        moveToFrame(destination);
+        const appbody = destination.querySelector(".appbody");
+        if (appbody) appbody.scrollTop = scrollTop;
+        destination.querySelector(focusSelector)?.focus({ preventScroll: true });
+        settle();
+      }
+      currentState = nextCode;
+    } catch {
+      restore();
+      currentState = sourceCode;
+      if (source !== destination) {
+        try { moveToFrame(source); source.querySelector(focusSelector)?.focus({ preventScroll: true }); }
+        catch { /* Restore the original selection even when navigation fails. */ }
+      }
+    } finally {
+      unlock();
+    }
+  }
+
+  function activateCategory(control, source) {
+    const sourceCode = codeForFrame(source);
+    const key = control.dataset.stateCategory;
+    if (!categoryStates.includes(sourceCode) || !Object.hasOwn(categoryLabels, key)) return;
+    reviewFrame(source);
+    const previous = categoryFor(source);
+    if (previous === key) return;
+    const destination = frameForCode(key === "bottle" ? 2 : 3);
+    if (!destination) return;
+    const oldDestinationKey = categoryFor(destination);
+    commitSelection(source, destination,
+      () => renderCategory(destination, key),
+      () => { renderCategory(destination, oldDestinationKey); renderCategory(source, previous); },
+      'button[data-state-category="' + key + '"]',
+      () => { if (sourceCode === 3) renderCategory(source, "meal"); });
+  }
+
+  function activateCheck(input, source) {
+    const sourceCode = codeForFrame(source);
+    if (!checklistStates.includes(sourceCode)) return;
+    const index = Number(input.dataset.checkIndex);
+    // The native input is already toggled. Read its last rendered state for rollback.
+    const previous = checkInputs(source).map(item => item.nextElementSibling.classList.contains("is-checked"));
+    const values = readChecks(source);
+    if (transitionLock !== 0 || values.length !== 2 || ![0, 1].includes(index)) {
+      renderChecks(source, previous);
+      return;
+    }
+    reviewFrame(source);
+    const destination = frameForCode(values.some(Boolean) ? 15 : 14);
+    if (!destination || checkInputs(destination).length !== 2) {
+      renderChecks(source, previous);
+      return;
+    }
+    const oldDestinationValues = source === destination ? previous : readChecks(destination);
+    commitSelection(source, destination,
+      () => renderChecks(destination, values),
+      () => { renderChecks(destination, oldDestinationValues); renderChecks(source, previous); },
+      'input[data-check-index="' + index + '"]',
+      () => renderChecks(source, sourceCode === 15 ? [true, false] : [false, false]));
+  }
+
+  function activate(control, source) {
+    if (transitionLock !== 0) return;
+    const sourceCode = codeForFrame(source);
+    if (sourceCode === null) return;
+
+    // FRAME_REVIEW: activating a control in a visible independent frame
+    // first establishes that frame as the origin of this action.
+    reviewFrame(source);
+
+    // DISABLED_ACTIVATE: a blocked state cannot move to another screen.
+    if (control.disabled || control.getAttribute("aria-disabled") === "true") return;
+
+    const choiceId = control.dataset.stateProduct || control.dataset.stateTab;
+    const choiceStates = control.hasAttribute("data-state-product") ? productChoiceStates
+      : control.hasAttribute("data-state-tab") ? productTabStates : null;
+    const isBack = control.classList.contains("back");
+    const routes = isBack ? backRoutes : ctaRoutes;
+    const nextCode = choiceStates ? stateById.get(choiceId) : routes[sourceCode];
+    const targetId = choiceStates ? choiceId : control.dataset.nextScreen || control.dataset.target;
+    // A choice can only move within its approved normal state group.
+    // Re-selecting the current choice is a no-op; exception frames stay static.
+    if (choiceStates && (!choiceStates.includes(sourceCode) || !choiceStates.includes(nextCode) || nextCode === sourceCode)) return;
+    const destination = frameForCode(nextCode);
+
+    // UNDEFINED_ACTIVATE / TRANSITION_FAILED: validate both the existing
+    // DOM link and the approved state table. Keep the current state on failure.
+    if (!destination || destination.id !== targetId) return;
+
+    transitionLock = 1;
+    publishState();
+    try {
+      moveToFrame(destination);
+
+      // New choice transitions focus the selected control; CTA/back keep caption feedback.
+      // Commit the new state only after the move and focus both succeed.
+      const focusTarget = choiceStates
+        ? destination.querySelector(choiceStates === productChoiceStates
+          ? 'button[data-state-product][aria-checked="true"]'
+          : 'button[data-state-tab][aria-pressed="true"]')
+        : destination.querySelector(".frame-name");
+      if (focusTarget) focusTarget.focus({ preventScroll: true });
+      // Keep the old back-route defaults (S06 basic is always unchecked).
+      if (nextCode === 14) renderChecks(destination, [false, false]);
+      if (sourceCode === 15) renderChecks(source, [true, false]);
+      currentState = nextCode;
+      publishState();
+    } catch {
+      // TRANSITION_FAILED: roll back the destination and its feedback
+      // together. A failed UI move never becomes a product-data error.
+      currentState = sourceCode;
+      try {
+        moveToFrame(source);
+        const sourceHeading = source.querySelector(".frame-name");
+        if (sourceHeading) sourceHeading.focus({ preventScroll: true });
+      } catch { /* The source state still survives a failed recovery. */ }
+      unlock();
+      return;
+    }
+
+    // Keep the guard through the next painted frame. If scheduling fails,
+    // the successful transition remains valid and the guard clears now.
+    try {
+      requestAnimationFrame(unlock);
+    } catch {
+      unlock();
+    }
+  }
+
+  for (const id of stateIds) {
+    const frame = document.getElementById(id);
+    if (frame && flow.contains(frame)) {
+      frame.dataset.stateCode = String(stateById.get(id));
+    }
+  }
+  publishState();
+
+  initReviewSelector();
+
+  // Inspecting an existing frame establishes its code. Exception frames and search remain static.
+  flow.addEventListener("pointerdown", (event) => {
+    if (event.target instanceof Element) reviewFrame(event.target.closest("figure.frame"));
+  });
+  flow.addEventListener("focusin", (event) => {
+    if (event.target instanceof Element) reviewFrame(event.target.closest("figure.frame"));
+  });
+
+  // A two-option radio group also supports arrow-key selection.
+  flow.addEventListener("keydown", (event) => {
+    if (!(event.target instanceof Element) || transitionLock !== 0) return;
+    const radio = event.target.closest("button[data-state-product]");
+    if (!radio || !["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(event.key)) return;
+    const source = radio.closest("figure.frame");
+    if (!source || !productChoiceStates.includes(codeForFrame(source))) return;
+    const other = source.querySelector('button[data-state-product][aria-checked="false"]');
+    if (!other) return;
+    event.preventDefault();
+    activate(other, source);
+  });
+
+  flow.addEventListener("change", (event) => {
+    if (!(event.target instanceof HTMLInputElement) || !event.target.matches("input[data-check-index]")) return;
+    const source = event.target.closest("figure.frame");
+    if (source && flow.contains(source)) activateCheck(event.target, source);
+  });
+
+  flow.addEventListener("click", (event) => {
+    if (!(event.target instanceof Element) || transitionLock !== 0) return;
+    const source = event.target.closest("figure.frame");
+    if (!source || !flow.contains(source)) return;
+
+    const category = event.target.closest("button[data-state-category]");
+    if (category) {
+      event.preventDefault();
+      activateCategory(category, source);
+      return;
+    }
+
+    // Linked native buttons respond to tap, click, Enter, and Space.
+    const control = event.target.closest("button[data-next-screen], button[data-target], button[data-state-product], button[data-state-tab]");
+    if (!control) {
+      reviewFrame(source);
+      return;
+    }
+    event.preventDefault();
+    if (event.detail > 1) return; // Suppress repeated double-click activation.
+    activate(control, source);
+  });
+})();
+</script>
+</body></html>
