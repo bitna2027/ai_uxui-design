@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="베비첵 · 사용자 레퍼런스의 점검 및 다음 제품 추천 2개 화면">
+  <title>베비첵 · 제품 점검 및 다음 제품 추천</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- Static design review of the two user-supplied reference screens.
+     The reference supplies the information hierarchy, labels and example
+     product data. The project design.md v0.2 supplies all UI colors.
+     This does not change the original PRD, structure or wireframe. -->
+<main class="review" aria-label="베비첵 화면 디자인 검토">
+  <div class="screens">
+    <figure class="preview">
+      <figcaption>제품 점검</figcaption>
+      <article class="phone" aria-label="제품 점검 화면">
+        <div class="status-bar" aria-hidden="true"><span class="status-time">9:41</span><span class="status-icons"><span class="signal"><i></i><i></i><i></i><i></i></span><span class="wifi"></span><span class="battery"></span></span></div>
+        <header class="appbar appbar--home">
+          <strong class="brand">베비첵</strong>
+          <button class="icon-button" type="button" aria-label="알림"><span class="icon icon--bell" aria-hidden="true"></span></button>
+        </header>
+        <div class="content home-content">
+          <section class="check-hero">
+            <h1>이현이의<br>이 제품<br>교체가 필요해요!</h1>
+            <div class="mascot-art" role="img" aria-label="체크판을 든 새싹 캐릭터"></div>
+          </section>
+
+          <article class="product-card check-card">
+            <div class="check-photo" role="img" aria-label="240ml 젖병 연출 사진"></div>
+            <div class="check-copy">
+              <span class="status-badge status-badge--attention">교체가 필요해요</span>
+              <h2>젖병 (240ml)</h2>
+              <p>권장 사용 기간(3~6개월)을 지났어요.</p>
+            </div>
+            <span class="icon icon--chevron check-chevron" aria-hidden="true"></span>
+          </article>
+
+          <section class="replacement-prep" aria-labelledby="replacement-prep-title">
+            <div class="replacement-notice">
+              <span class="replacement-alert" aria-hidden="true">!</span>
+              <div class="replacement-copy">
+                <h2 id="replacement-prep-title">교체 준비가 필요해요!</h2>
+                <p>권장 사용 기간 3~6개월<br>현재 사용 2개월</p>
+              </div>
+              <div class="replacement-mascot" role="img" aria-label="초록색 체크를 든 새싹 캐릭터"></div>
+            </div>
+            <div class="replacement-usage">
+              <div class="usage-track" role="progressbar" aria-label="젖병 사용 기간" aria-valuemin="0" aria-valuemax="6" aria-valuenow="2" aria-valuetext="현재 사용 2개월, 교체 권장 3~6개월">
+                <span class="usage-segment usage-segment--used"></span>
+                <span class="usage-segment"></span>
+                <span class="usage-segment"></span>
+                <span class="usage-segment"></span>
+              </div>
+              <div class="usage-labels"><strong>사용 2개월</strong><span>교체 권장 3~6개월</span></div>
+            </div>
+            <button class="replacement-reason" type="button">
+              <span>왜 교체가 필요할까요?</span>
+              <span class="icon icon--chevron replacement-reason-chevron" aria-hidden="true"></span>
+            </button>
+          </section>
+        </div>
+        <footer class="footer-panel">
+          <div class="action-area">
+            <button class="button button--primary" type="button">교체 준비하기</button>
+          </div>
+          <nav class="bottom-nav" aria-label="하단 메뉴">
+            <span class="nav-item is-active" aria-current="page"><span class="icon icon--home" aria-hidden="true"></span><span>홈</span></span>
+            <span class="nav-item"><span class="icon icon--box" aria-hidden="true"><i></i></span><span>내 제품</span></span>
+            <span class="nav-item"><span class="icon icon--compass" aria-hidden="true"></span><span>탐색</span></span>
+            <span class="nav-item"><span class="icon icon--book" aria-hidden="true"></span><span>가이드</span></span>
+            <span class="nav-item"><span class="icon icon--user" aria-hidden="true"></span><span>마이</span></span>
+          </nav>
+          <div class="safe-bottom" aria-hidden="true"><span class="home-indicator"></span></div>
+        </footer>
+      </article>
+    </figure>
+    <figure class="preview">
+      <figcaption>다음 제품 추천</figcaption>
+      <article class="phone" aria-label="다음 제품 추천 화면">
+        <div class="status-bar" aria-hidden="true"><span class="status-time">9:41</span><span class="status-icons"><span class="signal"><i></i><i></i><i></i><i></i></span><span class="wifi"></span><span class="battery"></span></span></div>
+        <header class="appbar appbar--detail">
+          <button class="icon-button" type="button" aria-label="뒤로 가기"><span class="icon icon--back" aria-hidden="true"></span></button>
+          <strong class="appbar-title">다음 제품 추천</strong>
+          <span class="appbar-spacer" aria-hidden="true"></span>
+        </header>
+        <div class="content rec-content">
+          <section class="rec-intro">
+            <h1>이현이(8개월)에게<br>딱 맞는 젖병을 추천해요</h1>
+            <ul class="chips" aria-label="추천 조건">
+              <li class="chip chip--active">8개월</li>
+              <li class="chip">수유량 증가</li>
+              <li class="chip">흘림 방지</li>
+              <li class="chip">세척 쉬움</li>
+            </ul>
+          </section>
+          <div class="rec-list" role="group" aria-label="추천 젖병 3개">
+            <article class="product-card rec-card rec-card--selected" aria-label="A브랜드 젖병 선택됨">
+              <div class="rec-photo rec-photo--a" role="img" aria-label="민트색 손잡이 젖병"></div>
+              <div class="rec-copy">
+                <span class="status-badge status-badge--recommended">추천</span>
+                <h2>A브랜드 젖병 (330ml)</h2>
+                <p>8개월부터 많이 찾는 사이즈<br>역류 방지 · 세척 간편</p>
+                <div class="rating"><span class="icon icon--star" aria-hidden="true"></span><strong>4.8</strong><span>(1,234)</span></div>
+              </div>
+              <span class="selection-control is-selected" role="img" aria-label="선택됨"><span class="icon icon--check" aria-hidden="true"></span></span>
+            </article>
+            <article class="product-card rec-card">
+              <div class="rec-photo rec-photo--b" role="img" aria-label="피치색 손잡이 젖병"></div>
+              <div class="rec-copy">
+                <h2>B브랜드 젖병 (330ml)</h2>
+                <p>부드러운 젖꼭지로 거부감 적음</p>
+                <div class="rating"><span class="icon icon--star" aria-hidden="true"></span><strong>4.7</strong><span>(982)</span></div>
+              </div>
+              <span class="selection-control" role="img" aria-label="미선택"></span>
+            </article>
+            <article class="product-card rec-card">
+              <div class="rec-photo rec-photo--c" role="img" aria-label="베이지색 젖병"></div>
+              <div class="rec-copy">
+                <h2>C브랜드 젖병 (330ml)</h2>
+                <p>가벼운 무게로 외출 시에도 편해요</p>
+                <div class="rating"><span class="icon icon--star" aria-hidden="true"></span><strong>4.6</strong><span>(603)</span></div>
+              </div>
+              <span class="selection-control" role="img" aria-label="미선택"></span>
+            </article>
+          </div>
+        </div>
+        <footer class="footer-panel">
+          <div class="action-area action-area--stack">
+            <button class="button button--primary" type="button"><span class="icon icon--cart" aria-hidden="true"><i></i></span>구매 준비하기</button>
+            <button class="button button--secondary" type="button"><span class="icon icon--bookmark" aria-hidden="true"></span>비교하기 (최대 3개)</button>
+          </div>
+          <div class="safe-bottom" aria-hidden="true"><span class="home-indicator"></span></div>
+        </footer>
+      </article>
+    </figure>
+  </div>
+</main>
+</body>
+</html>

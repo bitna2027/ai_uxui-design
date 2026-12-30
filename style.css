@@ -1,0 +1,473 @@
+/* =====================================================================
+   Babycheck / S01 Design Variants
+   Source: PRD.md, structure.md, design.md (v0.1), wireframe.html / S01
+   HTML + CSS only. No external assets or scripts.
+   ===================================================================== */
+
+/* 01 — Shared design tokens. Values imported from design.md. */
+:root {
+  --color-primary: #254E40;
+  --color-primary-pressed: #1B3B31;
+  --color-on-primary: #FFFFFF;
+  --color-selected-bg: #E8F1EC;
+  --color-background: #FAF8F5;
+  --color-surface: #FFFFFF;
+  --color-neutral-bg: #F3F2EF;
+  --color-text-primary: #171C19;
+  --color-text-secondary: #666B67;
+  --color-border: #E5E7E3;
+  --color-border-control: #89948E;
+  --color-attention: #AD4438;
+  --color-attention-bg: #FDF0EC;
+  --color-success: #36745C;
+  --color-success-bg: #E8F1EC;
+  --color-error: #9D3440;
+  --color-error-bg: #FBEDEF;
+  --color-focus: #254E40;
+
+  --font-family-base: Pretendard, -apple-system, BlinkMacSystemFont, "Noto Sans KR", "Malgun Gothic", sans-serif;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-size-headline: 28px;
+  --line-height-headline: 38px;
+  --font-size-screen-title: 22px;
+  --line-height-screen-title: 30px;
+  --font-size-section-title: 18px;
+  --line-height-section-title: 26px;
+  --font-size-body: 16px;
+  --line-height-body: 24px;
+  --font-size-caption: 14px;
+  --line-height-caption: 20px;
+  --font-size-label: 12px;
+  --line-height-label: 18px;
+  --font-size-button: var(--font-size-body);
+  --line-height-button: var(--line-height-body);
+  --letter-spacing-title: -0.3px;
+
+  --space-0: 0px;
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-40: 40px;
+
+  --layout-reference-width: 375px;
+  --layout-reference-height: 812px;
+  --layout-page-padding: var(--space-20);
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+
+  --border-width-default: 1px;
+  --border-width-selected: 2px;
+  --border-default: var(--border-width-default) solid var(--color-border);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-pill: 999px;
+  --shadow-none: none;
+  --shadow-low: 0px 2px 8px #0000000A;
+  --shadow-mid: 0px 4px 16px #00000014;
+
+  --touch-min: 44px;
+  --button-height: 52px;
+  --button-padding-x: 16px;
+  --button-radius: var(--radius-md);
+  --notification-thumb-size: 48px;
+  --notification-padding: var(--space-12);
+  --notification-gap: var(--space-8);
+  --icon-size-sm: 16px;
+  --icon-size-md: 20px;
+  --icon-size-lg: 24px;
+  --icon-stroke: 1.75px;
+  --focus-offset: 2px;
+
+  /* 02 — S01-only OS simulation and comparison layout.
+     Clock, icon, notification offset and home-bar derive from original
+     wireframe. Review header and visual variants are presentation choices,
+     not changes to service tokens or notification policy. */
+  --os-status-height: 44px;
+  --os-clock-size: 64px;
+  --os-clock-line-height: 72px;
+  --os-clock-weight: 500;
+  --os-clock-tracking: -2.5px;
+  --os-clock-top: var(--space-24);
+  --os-notice-offset: 72px;
+  --os-home-width: 112px;
+  --os-home-height: 4px;
+  --os-brand-icon-size: 28px;
+  --os-signal-height: 14px;
+  --os-signal-bar-width: 3px;
+  --os-icon-gap: 2px;
+  --os-battery-width: 23px;
+  --os-battery-height: 11px;
+  --os-battery-terminal-width: 2px;
+  --os-battery-terminal-height: 5px;
+  --os-notification-radius: var(--radius-lg);
+  --review-max-width: 1237px;
+  --review-gap: var(--space-24);
+  --review-padding: var(--space-24);
+}
+
+/* 03 — Page shell, outside the service screens. */
+*, *::before, *::after { box-sizing: border-box; }
+html { color-scheme: light; }
+body {
+  margin: 0;
+  background: var(--color-neutral-bg);
+  color: var(--color-text-primary);
+  font-family: var(--font-family-base);
+  -webkit-font-smoothing: antialiased;
+}
+button { font: inherit; }
+.review {
+  max-width: var(--review-max-width);
+  margin-inline: auto;
+  padding: var(--space-32) var(--review-padding) var(--space-40);
+}
+.review-header {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--space-16);
+  border-bottom: var(--border-default);
+  padding-block-end: var(--space-24);
+  margin-block-end: var(--space-24);
+}
+.review-kicker {
+  margin: 0 0 var(--space-4);
+  color: var(--color-primary);
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-caption);
+  font-weight: var(--font-weight-semibold);
+}
+.review-heading h1 {
+  margin: 0;
+  font-size: var(--font-size-headline);
+  line-height: var(--line-height-headline);
+  letter-spacing: var(--letter-spacing-title);
+  font-weight: var(--font-weight-bold);
+}
+.review-state {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-caption);
+}
+.variants {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, var(--layout-reference-width)));
+  justify-content: center;
+  align-items: start;
+  gap: var(--review-gap);
+}
+.variant { width: 100%; max-width: var(--layout-reference-width); min-width: 0; margin: 0; }
+.variant-caption { margin-block-end: var(--space-16); }
+.variant-label { display: flex; align-items: center; gap: var(--space-8); }
+.variant-letter {
+  display: grid;
+  place-items: center;
+  inline-size: var(--icon-size-lg);
+  block-size: var(--icon-size-lg);
+  border-radius: var(--radius-sm);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-size: var(--font-size-label);
+  font-weight: var(--font-weight-bold);
+}
+.variant-caption h2 {
+  margin: 0;
+  font-size: var(--font-size-section-title);
+  line-height: var(--line-height-section-title);
+  font-weight: var(--font-weight-semibold);
+}
+.variant-caption p {
+  margin: var(--space-4) 0 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-caption);
+}
+
+/* 04 — Visual variants share ALL layout, UI semantics and typography.
+   These OS simulation surfaces are not semantic status colors. */
+.variant-neutral {
+  --wallpaper: var(--color-background);
+  --os-foreground: var(--color-text-primary);
+  --os-secondary: var(--color-text-secondary);
+  --notice-surface: var(--color-surface);
+  --notice-header: var(--color-surface);
+  --notice-header-text: var(--color-text-primary);
+  --notice-header-meta: var(--color-text-secondary);
+  --notice-app-bg: var(--color-primary);
+  --notice-app-fg: var(--color-on-primary);
+  --notice-divider: var(--color-border);
+  --notice-border: var(--color-border);
+  --notice-thumb: var(--color-neutral-bg);
+  --notice-shadow: var(--shadow-none);
+}
+.variant-soft {
+  --wallpaper: var(--color-selected-bg);
+  --os-foreground: var(--color-primary);
+  --os-secondary: var(--color-primary);
+  --notice-surface: var(--color-surface);
+  --notice-header: var(--color-primary);
+  --notice-header-text: var(--color-on-primary);
+  --notice-header-meta: var(--color-selected-bg);
+  --notice-app-bg: var(--color-surface);
+  --notice-app-fg: var(--color-primary);
+  --notice-divider: var(--color-border);
+  --notice-border: var(--color-border);
+  --notice-thumb: var(--color-selected-bg);
+  --notice-shadow: var(--shadow-low);
+  --os-notification-radius: var(--radius-xl);
+}
+.variant-deep {
+  --wallpaper: var(--color-primary);
+  --os-foreground: var(--color-on-primary);
+  --os-secondary: var(--color-selected-bg);
+  --notice-surface: var(--color-background);
+  --notice-header: var(--color-surface);
+  --notice-header-text: var(--color-text-primary);
+  --notice-header-meta: var(--color-text-secondary);
+  --notice-app-bg: var(--color-primary);
+  --notice-app-fg: var(--color-on-primary);
+  --notice-divider: var(--color-border);
+  --notice-border: var(--color-border);
+  --notice-thumb: var(--color-neutral-bg);
+  --notice-shadow: var(--shadow-none);
+}
+
+/* 05 — Reusable S01 lock-screen structure. Frame is a flexible
+   mobile-size preview, not an application or exact platform skin. */
+.screen {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  aspect-ratio: 375 / 812;
+  min-height: min(var(--layout-reference-height), 205vw);
+  padding: var(--safe-top) var(--layout-page-padding) 0;
+  border: var(--border-width-default) solid var(--color-border-control);
+  border-radius: var(--radius-xl);
+  background: var(--wallpaper);
+  color: var(--os-foreground);
+  isolation: isolate;
+}
+.system-row {
+  min-height: var(--os-status-height);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-8);
+  flex-shrink: 0;
+}
+.signal { display: flex; align-items: end; gap: var(--os-icon-gap); height: var(--os-signal-height); }
+.signal i { display: block; width: var(--os-signal-bar-width); background: currentColor; border-radius: var(--os-icon-gap); }
+.signal i:nth-child(1) { height: 5px; }
+.signal i:nth-child(2) { height: 8px; }
+.signal i:nth-child(3) { height: 11px; }
+.signal i:nth-child(4) { height: var(--os-signal-height); }
+.battery {
+  position: relative;
+  width: var(--os-battery-width);
+  height: var(--os-battery-height);
+  border: var(--border-width-default) solid currentColor;
+  border-radius: var(--os-icon-gap);
+  padding: var(--os-icon-gap);
+  margin-inline-end: var(--space-4);
+}
+.battery::before {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: currentColor;
+}
+.battery::after {
+  position: absolute;
+  content: "";
+  width: var(--os-battery-terminal-width);
+  height: var(--os-battery-terminal-height);
+  right: -4px;
+  top: 2px;
+  background: currentColor;
+  border-radius: var(--os-icon-gap);
+}
+.clock { text-align: center; padding-block-start: var(--os-clock-top); }
+.clock time {
+  display: block;
+  font-size: var(--os-clock-size);
+  line-height: var(--os-clock-line-height);
+  letter-spacing: var(--os-clock-tracking);
+  font-weight: var(--os-clock-weight);
+  font-variant-numeric: tabular-nums;
+}
+.date {
+  margin: var(--space-4) 0 0;
+  color: var(--os-secondary);
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-caption);
+  font-weight: var(--font-weight-medium);
+}
+
+/* 06 — Shared notification. Design.md sections 8.12 and 9:
+   12px padding, 8px gap, 48px thumbnail, 16/600 title, 14/400 body.
+   Alert is a neutral need notification — NO warning/error color. */
+.notification {
+  color: var(--color-text-primary);
+  background: var(--notice-surface);
+  border: var(--border-width-default) solid var(--notice-border);
+  border-radius: var(--os-notification-radius);
+  box-shadow: var(--notice-shadow);
+  margin-block-start: var(--os-notice-offset);
+  overflow: hidden;
+}
+.notice-head {
+  display: flex;
+  gap: var(--notification-gap);
+  align-items: center;
+  padding: var(--notification-padding);
+  background: var(--notice-header);
+  color: var(--notice-header-text);
+  border-bottom: var(--border-width-default) solid var(--notice-divider);
+}
+.app-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  inline-size: var(--os-brand-icon-size);
+  block-size: var(--os-brand-icon-size);
+  border-radius: var(--radius-sm);
+  background: var(--notice-app-bg);
+  color: var(--notice-app-fg);
+}
+/* Tentative original check mark for the app icon slot.
+   A final logo has not been provided. This is not a new real brand asset. */
+.brand-mark {
+  display: block;
+  inline-size: 13px;
+  block-size: 8px;
+  border-left: var(--icon-stroke) solid currentColor;
+  border-bottom: var(--icon-stroke) solid currentColor;
+  border-radius: 1px;
+  transform: translateY(-2px) rotate(-45deg);
+}
+.app-name {
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-caption);
+  font-weight: var(--font-weight-semibold);
+}
+.recency {
+  margin-inline-start: auto;
+  color: var(--notice-header-meta);
+  font-size: var(--font-size-label);
+  line-height: var(--line-height-label);
+}
+.notice-content {
+  display: flex;
+  gap: var(--notification-gap);
+  padding: var(--notification-padding);
+  align-items: flex-start;
+}
+.product-image {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: 0 0 var(--notification-thumb-size);
+  width: var(--notification-thumb-size);
+  height: var(--notification-thumb-size);
+  border-radius: var(--radius-sm);
+  background: var(--notice-thumb);
+  color: var(--color-primary);
+}
+/* CSS-only generic outline category pictogram, not a product photo.
+   No specific bottle model or product data is implied. */
+.bottle-icon { position: relative; display: block; width: 24px; height: 34px; }
+.bottle-nipple, .bottle-ring, .bottle-body { position: absolute; display: block; border: var(--icon-stroke) solid currentColor; }
+.bottle-nipple { width: 9px; height: 8px; top: 1px; left: 7.5px; border-radius: 6px 6px 2px 2px; }
+.bottle-ring { width: 18px; height: 6px; top: 8px; left: 3px; border-radius: 3px; }
+.bottle-body { width: 20px; height: 21px; top: 12px; left: 2px; border-radius: 5px 5px 6px 6px; }
+.bottle-body::after {
+  content: "";
+  position: absolute;
+  width: 5px;
+  height: var(--border-width-default);
+  top: 6px;
+  right: 2px;
+  background: currentColor;
+  box-shadow: 0 5px 0 currentColor;
+}
+.notice-copy { flex: 1; min-width: 0; }
+.notice-copy h3 {
+  margin: 0 0 var(--space-4);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing-title);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.notice-copy p {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-caption);
+  font-weight: var(--font-weight-regular);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.cta-wrap { padding: 0 var(--notification-padding) var(--notification-padding); }
+.cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: var(--button-height);
+  padding: var(--space-12) var(--button-padding-x);
+  appearance: none;
+  border: 0;
+  border-radius: var(--button-radius);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  box-shadow: var(--shadow-none);
+  font-size: var(--font-size-button);
+  line-height: var(--line-height-button);
+  font-weight: var(--font-weight-semibold);
+  text-align: center;
+  word-break: keep-all;
+}
+.cta:active { background: var(--color-primary-pressed); }
+.cta:focus-visible {
+  outline: var(--border-width-selected) solid var(--color-focus);
+  outline-offset: var(--focus-offset);
+}
+.bottom-bar {
+  flex-shrink: 0;
+  inline-size: var(--os-home-width);
+  block-size: var(--os-home-height);
+  border-radius: var(--radius-pill);
+  background: currentColor;
+  margin: auto auto calc(var(--space-12) + var(--safe-bottom));
+}
+
+/* 07 — Responsive review: all three horizontal when room allows,
+   two in tablet view, stacked on narrow phones; no JS. */
+@media (max-width: 1120px) {
+  .variants { grid-template-columns: repeat(2, minmax(0, var(--layout-reference-width))); }
+}
+@media (max-width: 800px) {
+  .review { padding: var(--space-24) var(--space-16) var(--space-40); }
+  .review-header { display: block; }
+  .review-state { margin-top: var(--space-8); }
+  .variants { grid-template-columns: minmax(0, var(--layout-reference-width)); row-gap: var(--space-32); }
+}
+@media (max-width: 360px) {
+  .review { padding-inline: var(--space-8); }
+  .review-heading h1 { font-size: var(--font-size-screen-title); line-height: var(--line-height-screen-title); }
+  .screen { padding-inline: var(--space-16); }
+}

@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="베비첵 S01 필요한 제품 알림의 정적 HTML/CSS 시안 3종">
+  <title>베비첵 · S01 디자인 시안</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 비교용 제목과 시안 라벨은 화면 프레임 밖에만 배치한다.
+       화면 내부 정보, 문구, 순서는 원본 S01과 동일하다.
+       각 시안은 같은 컴포넌트 마크업과 공통 CSS를 재사용한다.
+       CTA의 기존 목적 화면은 data-next-screen 속성으로만 기록한다.
+       이 파일은 S01 전용 정적 디자인이며 화면 이동/알림 기능을 구현하지 않는다. -->
+  <main class="review">
+    <header class="review-header">
+      <div class="review-heading">
+        <p class="review-kicker">베비첵 · Warm &amp; Smart Care</p>
+        <h1>S01 · 필요한 제품 알림</h1>
+      </div>
+      <p class="review-state">기본 · 신규 알림 수신</p>
+    </header>
+    <section class="variants" aria-label="S01 디자인 시안 3종">
+      <figure class="variant variant-neutral" id="S01-a">
+        <figcaption class="variant-caption">
+          <div class="variant-label"><span class="variant-letter">A</span><h2>Warm Neutral</h2></div>
+          <p>따뜻하고 정제된 뉴트럴</p>
+        </figcaption>
+        <div class="screen" aria-label="375 × 812px 기준 잠금화면 알림">
+          <div class="system-row" aria-hidden="true">
+            <span class="signal"><i></i><i></i><i></i><i></i></span>
+            <span class="battery"></span>
+          </div>
+          <div class="clock">
+            <time>9:41</time>
+            <p class="date">5월 30일</p>
+          </div>
+          <article class="notification" aria-label="베비첵 제품 준비 알림">
+            <header class="notice-head">
+              <span class="app-icon" aria-hidden="true"><span class="brand-mark"></span></span>
+              <span class="app-name">베비첵</span>
+              <span class="recency">지금</span>
+            </header>
+            <div class="notice-content">
+              <!-- 실제 제품 사진 미확보: 임의의 상품 사진 대신 범주를 나타내는
+                   중립 배경의 젖병 픽토그램을 원래 이미지 영역 안에 표현한다. -->
+              <div class="product-image" role="img" aria-label="젖병 이미지 영역">
+                <span class="bottle-icon" aria-hidden="true">
+                  <span class="bottle-nipple"></span><span class="bottle-ring"></span><span class="bottle-body"></span>
+                </span>
+              </div>
+              <div class="notice-copy">
+                <h3>이현이에게 젖병이 필요해요!</h3>
+                <p>아이의 성장 단계에 맞춰 젖병을 준비할 시기예요.</p>
+              </div>
+            </div>
+            <div class="cta-wrap">
+              <button class="cta" type="button" data-next-screen="S02">필요한 제품 확인하기</button>
+            </div>
+          </article>
+          <div class="bottom-bar" aria-hidden="true"></div>
+        </div>
+      </figure>
+      <figure class="variant variant-soft" id="S01-b">
+        <figcaption class="variant-caption">
+          <div class="variant-label"><span class="variant-letter">B</span><h2>Soft Green</h2></div>
+          <p>차분하고 친근한 그린</p>
+        </figcaption>
+        <div class="screen" aria-label="375 × 812px 기준 잠금화면 알림">
+          <div class="system-row" aria-hidden="true">
+            <span class="signal"><i></i><i></i><i></i><i></i></span>
+            <span class="battery"></span>
+          </div>
+          <div class="clock">
+            <time>9:41</time>
+            <p class="date">5월 30일</p>
+          </div>
+          <article class="notification" aria-label="베비첵 제품 준비 알림">
+            <header class="notice-head">
+              <span class="app-icon" aria-hidden="true"><span class="brand-mark"></span></span>
+              <span class="app-name">베비첵</span>
+              <span class="recency">지금</span>
+            </header>
+            <div class="notice-content">
+              <!-- 실제 제품 사진 미확보: 임의의 상품 사진 대신 범주를 나타내는
+                   중립 배경의 젖병 픽토그램을 원래 이미지 영역 안에 표현한다. -->
+              <div class="product-image" role="img" aria-label="젖병 이미지 영역">
+                <span class="bottle-icon" aria-hidden="true">
+                  <span class="bottle-nipple"></span><span class="bottle-ring"></span><span class="bottle-body"></span>
+                </span>
+              </div>
+              <div class="notice-copy">
+                <h3>이현이에게 젖병이 필요해요!</h3>
+                <p>아이의 성장 단계에 맞춰 젖병을 준비할 시기예요.</p>
+              </div>
+            </div>
+            <div class="cta-wrap">
+              <button class="cta" type="button" data-next-screen="S02">필요한 제품 확인하기</button>
+            </div>
+          </article>
+          <div class="bottom-bar" aria-hidden="true"></div>
+        </div>
+      </figure>
+      <figure class="variant variant-deep" id="S01-c">
+        <figcaption class="variant-caption">
+          <div class="variant-label"><span class="variant-letter">C</span><h2>Deep Green</h2></div>
+          <p>브랜드 중심의 딥그린</p>
+        </figcaption>
+        <div class="screen" aria-label="375 × 812px 기준 잠금화면 알림">
+          <div class="system-row" aria-hidden="true">
+            <span class="signal"><i></i><i></i><i></i><i></i></span>
+            <span class="battery"></span>
+          </div>
+          <div class="clock">
+            <time>9:41</time>
+            <p class="date">5월 30일</p>
+          </div>
+          <article class="notification" aria-label="베비첵 제품 준비 알림">
+            <header class="notice-head">
+              <span class="app-icon" aria-hidden="true"><span class="brand-mark"></span></span>
+              <span class="app-name">베비첵</span>
+              <span class="recency">지금</span>
+            </header>
+            <div class="notice-content">
+              <!-- 실제 제품 사진 미확보: 임의의 상품 사진 대신 범주를 나타내는
+                   중립 배경의 젖병 픽토그램을 원래 이미지 영역 안에 표현한다. -->
+              <div class="product-image" role="img" aria-label="젖병 이미지 영역">
+                <span class="bottle-icon" aria-hidden="true">
+                  <span class="bottle-nipple"></span><span class="bottle-ring"></span><span class="bottle-body"></span>
+                </span>
+              </div>
+              <div class="notice-copy">
+                <h3>이현이에게 젖병이 필요해요!</h3>
+                <p>아이의 성장 단계에 맞춰 젖병을 준비할 시기예요.</p>
+              </div>
+            </div>
+            <div class="cta-wrap">
+              <button class="cta" type="button" data-next-screen="S02">필요한 제품 확인하기</button>
+            </div>
+          </article>
+          <div class="bottom-bar" aria-hidden="true"></div>
+        </div>
+      </figure>
+    </section>
+  </main>
+</body>
+</html>
